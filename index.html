@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PFLX Courses</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;600;700&family=Sansita:ital,wght@1,900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--frame:#3ff0ff;--mag:#ff45ee}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#eef6ff;font:17px/1.5 "Exo 2",system-ui,sans-serif;background-color:#050b19;
+ background-image:linear-gradient(180deg,rgba(4,10,24,.5),rgba(4,10,24,.85)),url(assets/studio-greenscreen.jpg);background-size:cover;background-position:center;background-attachment:fixed;display:flex;flex-direction:column}
+main{width:calc(100% - 24px);max-width:900px;margin:40px auto 24px;padding:clamp(22px,4vw,44px);background:rgba(5,12,28,.78);border:2px solid var(--frame);border-radius:6px;box-shadow:0 0 22px rgba(63,240,255,.45)}
+.kick{color:var(--mag);font-family:Audiowide,sans-serif;font-size:15px}
+h1{font-family:Sansita,sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,7vw,64px);line-height:1.05;margin:8px 0 6px;color:#123b6e;-webkit-text-stroke:1.6px var(--frame);paint-order:stroke fill;text-shadow:0 0 14px rgba(63,240,255,.55)}
+p{color:#b4c6dd}
+a.course{display:flex;gap:16px;align-items:center;margin-top:20px;padding:18px;border:1.5px solid rgba(63,240,255,.38);border-radius:8px;background:rgba(10,26,56,.82);color:#eef6ff;text-decoration:none}
+a.course:hover,a.course:focus-visible{border-color:var(--frame);outline:none;box-shadow:0 0 14px rgba(63,240,255,.4)}
+a.course img{width:64px;height:auto}
+a.course b{font-size:21px;display:block}
+.go{margin-left:auto;background:#23e5ff;color:#04121f;font-weight:700;border-radius:10px;padding:10px 18px;white-space:nowrap}
+.tt-production{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto 32px;opacity:.8;color:#b4c6dd}
+.tt-production img{width:190px;height:auto}
+.tt-production span{font-family:Audiowide,sans-serif;font-size:12px;letter-spacing:2px;border-left:1px solid currentColor;padding-left:12px;line-height:26px}
+@media(max-width:560px){a.course{flex-wrap:wrap}.go{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kick">PFLX Studio</div>
+  <h1>Courses</h1>
+  <p>Pick a course. Your progress saves on this device.</p>
+  <a class="course" href="video-editing/"><img src="assets/laptop.png" alt=""><span><b>Intro to Video Editing</b><span style="color:#b4c6dd">2 videos · games · 3-stage challenge</span></span><span class="go">Start</span></a>
+</main>
+<footer class="tt-production" aria-hidden="true"><img src="assets/ttt-logo-white.png" alt=""><span>PRODUCTION</span></footer>
+</body>
+</html>

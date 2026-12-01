@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro to Video Editing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=Sansita:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly studio coach; very few words, big buttons, one thing per screen.
+   IDEA: the course looks like Ennis's Video Editing slides: a broadcast studio behind a glowing cyan frame.
+   PICTURE: the slide photos (green-screen studio, editing desk, control room) behind each page; activities drawn large.
+   COLOUR and TYPE: night navy, cyan frame glow, magenta labels, yellow highlight; Sansita outlined titles, Audiowide labels, Exo 2 body.
+   LAYOUT: sticky top bar with track, one framed "slide" stage, Back / Listen / Next bar at the bottom, TTT credit at the end. */
+:root{color-scheme:dark;
+--bg:#07122a;--ink:#eef6ff;--mute:#b4c6dd;--soft:rgba(10,26,56,.82);--soft2:rgba(52,86,130,.55);--line:rgba(63,240,255,.38);
+--rec:#23e5ff;--recInk:#04121f;--mag:#ff45ee;--yel:#ffe14d;--sup:#23e5ff;--supSoft:rgba(35,229,255,.13);
+--good:#56e39a;--goodSoft:rgba(86,227,154,.15);--frame:#3ff0ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.5 "Exo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column;
+ background-color:#050b19;background-image:linear-gradient(180deg,rgba(4,10,24,.45),rgba(4,10,24,.78)),var(--pagebg,url(assets/studio-greenscreen.jpg));background-size:cover;background-position:center;background-attachment:fixed}
+h1,h2{font-family:Sansita,"Exo 2",sans-serif;font-weight:900;font-style:italic;line-height:1.08;text-wrap:balance;margin:0;color:#123b6e;
+ -webkit-text-stroke:1.6px var(--frame);paint-order:stroke fill;text-shadow:0 0 14px rgba(63,240,255,.55);letter-spacing:.5px}
+h1{font-size:clamp(40px,8vw,78px)}h2{font-size:clamp(30px,5vw,46px)}
+.brand{font-family:Audiowide,"Exo 2",sans-serif;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+a{color:var(--rec)}
+svg.lucide{width:1.25em;height:1.25em;vertical-align:-.25em;stroke-width:2.2}
+/* top track */
+header{position:sticky;top:0;z-index:5;background:rgba(5,11,25,.92);border-bottom:2px solid var(--frame);box-shadow:0 0 16px rgba(63,240,255,.35);padding:10px max(4vw,14px) 12px}
+.hrow{display:flex;align-items:center;gap:12px}
+.brand{font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px;color:var(--frame)}
+.brand img{width:28px;height:auto;flex:none}
+.pct{font-weight:700;font-size:15px;background:var(--mag);color:#fff;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:15px}
+.track{position:relative;display:flex;gap:3px;margin-top:10px;height:14px}
+.seg{flex:1;border-radius:3px;background:var(--soft2);transition:background .3s}
+.seg.done{background:var(--frame);box-shadow:0 0 6px rgba(63,240,255,.6)}.seg.cur{outline:2px solid var(--mag);outline-offset:1px}
+.head{position:absolute;top:-5px;width:3px;height:24px;background:var(--mag);border-radius:2px;transition:left .35s ease}
+.head::before{content:"";position:absolute;top:-4px;left:-5px;border:6.5px solid transparent;border-top:8px solid var(--mag)}
+/* stage */
+main{flex:1;width:calc(100% - 2*max(3vw,10px));max-width:1000px;margin:clamp(14px,3vw,30px) auto 24px;padding:clamp(20px,4vw,44px) clamp(16px,4vw,44px);background:rgba(5,12,28,.74);backdrop-filter:blur(3px);border:2px solid var(--frame);border-radius:6px;box-shadow:0 0 22px rgba(63,240,255,.45),inset 0 0 22px rgba(63,240,255,.12)}
+.kick{display:inline-flex;align-items:center;gap:6px;color:var(--mag);font-family:Audiowide,sans-serif;font-size:15px;margin-bottom:10px}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--mute);margin:12px 0 24px;max-width:60ch}
+.task{display:flex;align-items:center;gap:10px;background:var(--supSoft);border-radius:14px;padding:12px 16px;font-weight:600;margin:0 0 22px}
+.task.ok{background:var(--goodSoft);color:var(--good)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--soft);border-radius:8px;padding:20px;border:1.5px solid var(--line)}
+.big{font-size:20px;font-weight:700}
+.tap{width:100%;text-align:left;min-height:120px;display:flex;flex-direction:column;gap:10px;justify-content:center;border-radius:8px;background:var(--soft);padding:20px;border:1.5px solid var(--line);transition:transform .15s,border-color .2s}
+.tap:hover{transform:translateY(-2px)}
+.tap .ic{width:46px;height:46px;border-radius:10px;background:rgba(255,69,238,.15);display:grid;place-items:center;color:var(--mag)}
+.tap.open{border-color:var(--sup);background:var(--supSoft)}
+.tap .hid{display:none;color:var(--ink)}.tap.open .hid{display:block}
+.tap .hint{color:var(--mute);font-size:15px}.tap.open .hint{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;background:var(--soft2)}
+.btn.pri{background:var(--rec);color:var(--recInk)}
+.btn.sec{background:var(--sup);color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:48px;padding:0 18px;border-radius:14px;background:var(--soft);border:2px solid var(--line);font-weight:600}
+.chip.right{background:var(--goodSoft);border-color:var(--good);color:var(--good)}
+.chip.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:rgba(0,0,0,.55);border:1.5px solid var(--line);padding:12px;border-radius:16px;margin:16px 0}
+.slot{min-height:84px;border-radius:10px;border:2px dashed light-dark(#5b5f69,#5b5f69);display:grid;place-items:center;text-align:center;color:#c9ccd3;font-size:14px;padding:6px}
+.slot.fill{border:0;background:var(--sup);color:var(--recInk);font-weight:700}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:10px}
+.mem button{min-height:96px;border-radius:10px;background:linear-gradient(135deg,#123b6e,#0a2348);border:1.5px solid var(--frame);color:var(--frame);font-size:28px;font-weight:700;padding:10px;font-size:16px}
+.mem button.up{background:var(--soft);color:var(--ink);border:2px solid var(--line);font-size:16px}
+.mem button.got{background:var(--goodSoft);color:var(--good);border:2px solid var(--good);font-size:16px}
+.vid{display:flex;gap:16px;align-items:center;background:var(--soft);border:1.5px solid var(--frame);color:var(--ink);border-radius:18px;padding:16px;text-decoration:none}
+.vid .pl{flex:none;width:72px;height:72px;border-radius:50%;background:var(--rec);display:grid;place-items:center;color:#fff}
+.vid .pl svg{width:32px;height:32px}
+.vid b{display:block;font-size:19px}.vid span{opacity:.75;font-size:15px}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:18px 0}
+.step{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px}
+.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sup);color:#fff;display:grid;place-items:center;font-weight:700}
+.check{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border-radius:14px;background:var(--soft);font-weight:700;width:100%}
+.check .box{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;background:var(--bg)}
+.check.on{background:var(--goodSoft);color:var(--good)}.check.on .box{background:var(--good);border-color:var(--good);color:#fff}
+input[type=text]{width:100%;font:inherit;font-size:17px;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+label.l{display:block;font-weight:600;margin:16px 0 6px}
+details.more{margin-top:20px;background:var(--soft);border-radius:14px;padding:4px 16px}
+details.more summary{min-height:48px;display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.q{background:var(--soft);border-radius:18px;padding:18px;margin-bottom:14px}
+.q p{margin:0 0 12px;font-weight:600;font-size:19px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero svg.art{width:100%;height:auto}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.lane{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(5,11,25,.94);border-top:2px solid var(--frame);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .sp{flex:1;text-align:center;color:var(--mute);font-size:14px}
+/* drawer */
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:8;display:none}.dim.on{display:block}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--bg);z-index:9;transform:translateX(-102%);transition:transform .25s;padding:18px;overflow:auto}
+.drawer.on{transform:none}
+.drawer h2{font-size:22px;margin-bottom:12px}
+.toc{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 12px;border-radius:12px;text-align:left;font-weight:600}
+.toc.cur{background:var(--supSoft)}.toc[disabled]{opacity:.45;cursor:not-allowed}
+.toc .st{color:var(--mute)}.toc.d .st{color:var(--good)}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:10;background:rgba(0,0,0,.45);padding:16px}
+.modal.on{display:grid}.modal .card{background:var(--bg);max-width:420px}
+.pop{animation:pop .4s}@keyframes pop{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
+/* video popup (Edpuzzle-style stops) */
+.vcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;color:#fff;border-radius:8px;padding:22px;border:2px solid var(--frame);box-shadow:0 0 16px rgba(63,240,255,.4);background:linear-gradient(90deg,rgba(4,10,24,.92) 30%,rgba(4,10,24,.55)),var(--thumb) center/cover}
+.vcard h3{margin:0 0 4px;font-size:21px}.vcard .m{opacity:.75;font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(127,127,127,.35);color:inherit}
+.dot.ok{background:var(--good);color:#fff}.dot.now{background:var(--rec);color:#fff}
+.pop-v{position:fixed;inset:0;z-index:20;background:rgba(3,7,16,.97);display:none;overflow:auto;padding:12px max(3vw,10px) 24px}
+.pop-v.on{display:block}
+.pv{max-width:900px;margin:0 auto;color:#f1f2f4}
+.pvh{display:flex;align-items:center;gap:10px;min-height:52px}
+.pvh b{flex:1;font-family:Audiowide,sans-serif;font-weight:400;font-size:18px;line-height:1.2}
+.x{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.scr{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;border:2px solid var(--frame);box-shadow:0 0 20px rgba(63,240,255,.45)}
+.scr iframe,.scr>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rail{display:flex;gap:6px;margin:12px 0;overflow-x:auto;padding-bottom:4px}
+.rail button{flex:none;min-height:40px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
+.rail button.ok{background:#1d6b45}.rail button.now{background:var(--mag)}.rail button[disabled]{opacity:.4;cursor:not-allowed}
+.qp{background:#0b1c3c;color:#eef6ff;border:2px solid var(--frame);border-radius:8px;padding:18px}
+.qp .lab{color:var(--mag);font-family:Audiowide,sans-serif;font-weight:700;font-size:14px;margin-bottom:4px}
+.qp p.qq{font-size:20px;font-weight:700;margin:0 0 14px}
+.qp .chip{background:rgba(255,255,255,.06);border-color:var(--line);color:#eef6ff;width:100%;text-align:left;min-height:52px}
+.qp .chip.sel{border-color:var(--yel);background:rgba(255,225,77,.14)}
+.qp .chip.right{background:var(--goodSoft);border-color:var(--good);color:var(--good)}
+.qp .opts{display:grid;gap:8px}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;font-weight:600}
+.fb.g{background:var(--goodSoft);color:var(--good)}.fb.b{background:rgba(255,80,80,.15);color:#ff9a9a}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .btn{background:rgba(255,255,255,.12);color:#fff}.ctl .btn.pri{background:var(--rec);color:var(--recInk)}
+.qp .btn{background:var(--soft2);color:#fff}.qp .btn.pri{background:var(--rec);color:var(--recInk)}
+.now-l{font-size:15px;opacity:.8;margin:0 0 8px}
+@media(max-width:600px){.vcard{grid-template-columns:1fr}}
+.tt-production{display:flex;justify-content:center;align-items:center;gap:12px;margin:8px auto 104px;opacity:.8;pointer-events:none;color:var(--mute)}
+.tt-production img{width:190px;height:auto}
+.tt-production span{font-family:Audiowide,sans-serif;font-size:12px;letter-spacing:2px;border-left:1px solid currentColor;padding-left:12px;line-height:26px}
+.tbig{font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:1px;color:#fff;margin:0 0 4px;text-shadow:0 2px 8px #000}
+.hl{background:#e0261f;color:#fff;padding:0 6px;border-radius:3px}
+.logo-tile{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;padding:6px;flex:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <button class="menu" id="menuBtn" aria-label="Open contents"><i data-lucide="list"></i>Contents</button>
+    <div class="brand"><img src="assets/laptop.png" alt="">Video Editing</div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+  <div class="track" id="track" aria-hidden="true"></div>
+</header>
+<main id="stage" tabindex="-1"></main>
+<footer class="tt-production" aria-hidden="true"><img src="assets/ttt-logo-white.png" alt=""><span>PRODUCTION</span></footer>
+<div class="bar"><div class="in">
+  <button class="btn" id="back"><i data-lucide="chevron-left"></i>Back</button>
+  <div class="sp"><button class="btn" id="say" aria-label="Read this page out loud"><i data-lucide="volume-2"></i>Listen</button></div>
+  <button class="btn pri" id="next">Next<i data-lucide="chevron-right"></i></button>
+</div></div>
+<div class="dim" id="dim"></div>
+<nav class="drawer" id="drawer" aria-label="Contents"><h2>Contents</h2><div id="tocList"></div>
+  <button class="btn" id="resetBtn" style="margin-top:18px;width:100%"><i data-lucide="rotate-ccw"></i>Start over</button></nav>
+<div class="modal" id="modal"><div class="card"><p class="big" style="margin-top:0">Start over?</p><p>This clears your progress on this device.</p>
+  <div class="chips"><button class="btn pri" id="yesReset">Yes, start over</button><button class="btn" id="noReset">Keep going</button></div></div></div>
+
+<div class="pop-v" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="pv">
+  <div class="pvh"><b id="pvt">Video</b><button class="x" id="pvx" aria-label="Close video"><i data-lucide="x"></i></button></div>
+  <div class="scr"><div id="ytbox"></div></div>
+  <div class="rail" id="rail"></div>
+  <div id="pvp"></div>
+</div></div>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const KEY='pflx-video-editing-v1';
+const ytURL=id=>'https://www.youtube.com/watch?v='+id;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={cur:0,done:{},d:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.done)S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
+const D=(k,v)=>v===undefined?S.d[k]:(S.d[k]=v,save());
+const task=(txt,ok)=>`<div class="task ${ok?'ok':''}" id="task"><i data-lucide="${ok?'circle-check':'target'}"></i><span>${ok?'Done! Tap Next.':txt}</span></div>`;
+const tapCard=(id,ic,front,back,open)=>`<button class="tap ${open?'open':''}" data-r="${id}" aria-expanded="${!!open}"><span class="ic"><i data-lucide="${ic}"></i></span><span class="big">${front}</span><span class="hint">Tap to open</span><span class="hid">${back}</span></button>`;
+const vid=(id,t,s)=>`<a class="vid" href="${ytURL(id)}" target="_blank" rel="noopener"><span class="pl"><i data-lucide="play"></i></span><span><b>${t}</b><span>${s}</span></span></a>`;
+
+/* reveal-all helper: keys stored in d[pageId] */
+function reveal(pid,ids,el,need){
+  const got=D(pid)||[];
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'));
+    const g=D(pid)||[];if(!g.includes(b.dataset.r)){g.push(b.dataset.r);D(pid,g)}
+    if(ids.every(i=>(D(pid)||[]).includes(i)))finish(pid);
+  });
+  return got;
+}
+
+const P=[
+{id:'welcome',t:'Welcome',say:'Welcome, editor. In this course you learn how to edit videos. Finish each page to unlock the next one. Your progress saves.',
+ html(){return `<div style="text-align:center;padding:10px 0 4px"><div class="kick" style="justify-content:center"><i data-lucide="clapperboard"></i>PFLX Studio Course</div>
+ <p class="tbig">INTRO TO</p>
+ <h1 style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap">Video Editing <img src="assets/laptop.png" alt="" style="width:clamp(56px,9vw,96px);height:auto"></h1>
+ <p class="lead" style="margin:18px auto 22px">Learn to cut clips into a story. One small step per page.</p>
+ <div style="max-width:420px;margin:0 auto;text-align:left"><label class="l" for="nm">Your name (optional)</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
+ <p style="margin-top:22px"><button class="btn pri" id="go" style="min-width:200px"><i data-lucide="play"></i>Start</button></p></div>`},
+ mount(el){const n=el.querySelector('#nm');n.value=D('name')||'';n.oninput=()=>D('name',n.value);el.querySelector('#go').onclick=()=>{finish('welcome');go(1)}}},
+
+{id:'goals',t:'Your goals',say:'Your three goals. Tap each card to open it.',
+ html(){const g=D('goals')||[];return `<div class="kick"><i data-lucide="target"></i>Mission goals</div><h2>What will you learn?</h2><p class="lead">Tap each card.</p>${task('Open all 3 cards',done('goals'))}
+ <div class="grid">${tapCard('a','scissors','Edit video','Learn how editors cut and join clips.',g.includes('a'))}${tapCard('b','palette','Find your style','Try ideas. Make it look and sound like you.',g.includes('b'))}${tapCard('c','compass','Find your strengths','See what you like and what you are good at.',g.includes('c'))}</div>`},
+ mount(el){reveal('goals',['a','b','c'],el)}},
+
+{id:'questions',t:'Big questions',say:'Three big questions. Think about them while you learn. Tap each one.',
+ html(){const g=D('questions')||[];return `<div class="kick"><i data-lucide="lightbulb"></i>Think about it</div><h2>Big questions</h2><p class="lead">No right answer. Just think.</p>${task('Open all 3 questions',done('questions'))}
+ <div class="grid">${tapCard('a','eye','How does editing change what people feel?','Fast cuts feel exciting. Slow cuts feel calm.',g.includes('a'))}${tapCard('b','headphones','How do sound and video share an idea?','Music and sound tell people how to feel.',g.includes('b'))}${tapCard('c','tv','How do TV makers choose what to show?','They pick the best parts and cut the rest.',g.includes('c'))}</div>`},
+ mount(el){reveal('questions',['a','b','c'],el)}},
+
+{id:'what',t:'What is editing?',say:'Editing means putting clips in order to tell a story. Now try it. Tap the clips in the right order to build the story.',
+ html(){const p=D('order')||[];const clips=[['wake','sun','Wake up'],['eat','utensils','Eat breakfast'],['walk','footprints','Walk to school'],['class','school','Start class']];
+ const shuffled=[clips[2],clips[0],clips[3],clips[1]];
+ return `<div class="kick"><i data-lucide="film"></i>The basics</div><h2>Editing = clips in order</h2>
+ <p class="lead">You take many short clips. You cut the boring parts. You put the rest in order to tell a story.</p>
+ ${task('Puzzle: tap the clips in the right order',done('what'))}
+ <div class="lane" aria-label="Timeline">${[0,1,2,3].map(i=>{const c=clips.find(x=>x[0]===p[i]);return c?`<div class="slot fill"><span><i data-lucide="${c[1]}"></i><br>${c[2]}</span></div>`:`<div class="slot">Clip ${i+1}</div>`}).join('')}</div>
+ <div class="chips">${shuffled.map(c=>`<button class="chip ${p.includes(c[0])?'right':''}" data-c="${c[0]}" ${p.includes(c[0])?'disabled':''}><i data-lucide="${c[1]}"></i> ${c[2]}</button>`).join('')}</div>
+ <details class="more"><summary><i data-lucide="book-open"></i>Read more (optional)</summary><p>Editing is part of <b>post-production</b> (work after filming). When editing is good, people don't notice it — they just enjoy the story. Editors remove parts that don't matter so the video is more fun to watch.</p></details>`},
+ mount(el){const order=['wake','eat','walk','class'];el.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const p=D('order')||[];
+  if(b.dataset.c===order[p.length]){p.push(b.dataset.c);D('order',p);if(p.length===4)finish('what');else render()}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+
+{id:'v1',t:'Video 1: Editing basics',say:'Video one. Editing basics. The video stops sometimes and asks you a question. Answer it to keep watching. Turn on captions or slow it down if you need to.',
+ html(){return videoPage('v1',VIDS.v1,'Video 1 of 2')}, mount(el){mountVideoPage(el,'v1')}},
+{id:'v2',t:'Video 2: 9 cuts',say:'Video two. Nine cuts every editor should know. The video stops after each cut. Answer the question to keep going.',
+ html(){return videoPage('v2',VIDS.v2,'Video 2 of 2')}, mount(el){mountVideoPage(el,'v2')}},
+{id:'namecut',t:'Name that cut',say:'Name that cut. Read each scene. Tap the cut that matches it.',
+ html(){const a=D('namecut')||{};return `<div class="kick"><i data-lucide="search"></i>Game</div><h2>Name that cut</h2><p class="lead">Which cut is it?</p>${task('Name all 5 cuts',done('namecut'))}
+ <svg viewBox="0 0 640 150" role="img" aria-label="J-cut: the next clip's sound starts early. L-cut: the first clip's sound keeps going." style="width:100%;max-width:640px;margin:0 0 18px">
+  <text x="0" y="16" fill="currentColor" font-size="16" font-weight="700">J-cut</text>
+  <rect x="0" y="28" width="140" height="34" rx="6" fill="var(--sup)"/><rect x="144" y="28" width="140" height="34" rx="6" fill="var(--rec)"/>
+  <rect x="0" y="70" width="100" height="34" rx="6" fill="var(--sup)" opacity=".55"/><rect x="104" y="70" width="180" height="34" rx="6" fill="var(--rec)" opacity=".55"/>
+  <text x="8" y="50" fill="#fff" font-size="13">video A</text><text x="152" y="50" fill="#fff" font-size="13">video B</text><text x="110" y="92" fill="#fff" font-size="13">sound B starts early</text>
+  <text x="340" y="16" fill="currentColor" font-size="16" font-weight="700">L-cut</text>
+  <rect x="340" y="28" width="140" height="34" rx="6" fill="var(--sup)"/><rect x="484" y="28" width="140" height="34" rx="6" fill="var(--rec)"/>
+  <rect x="340" y="70" width="190" height="34" rx="6" fill="var(--sup)" opacity=".55"/><rect x="534" y="70" width="90" height="34" rx="6" fill="var(--rec)" opacity=".55"/>
+  <text x="348" y="50" fill="#fff" font-size="13">video A</text><text x="492" y="50" fill="#fff" font-size="13">video B</text><text x="348" y="92" fill="#fff" font-size="13">sound A keeps going</text>
+  <text x="0" y="134" fill="currentColor" font-size="13">top row = picture · bottom row = sound</text></svg>
+ ${CUTQ.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="chips">${q[1].map(o=>`<button class="chip ${a[i]&&o===q[2]?'right':''}" data-n="${i}" data-o="${o}">${o}</button>`).join('')}</div></div>`).join('')}`},
+ mount(el){el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(b.dataset.o===CUTQ[i][2]){const a=D('namecut')||{};a[i]=1;D('namecut',a);if(Object.keys(a).length===CUTQ.length)finish('namecut');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+{id:'tools',t:'Your tools',say:'Your two tools. Canva works in a web browser. CapCut is an app on your computer. Tap the right tool for each sentence.',
+ html(){const a=D('tools')||{};const qs=[['web','Works in a web browser','Canva'],['app','An app you open on the computer','CapCut']];
+ return `<div class="kick"><i data-lucide="wrench"></i>Tools</div><h2>Pick your editor</h2><p class="lead">Use one of these for this course.</p>
+ <div class="grid" style="margin-bottom:20px"><a class="card" href="https://www.capcut.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="display:flex;gap:12px;align-items:center"><img class="logo-tile" src="assets/capcut.png" alt=""><span><span class="big">CapCut</span><br><span style="color:var(--mute)">On computer · open site</span></span></span></a>
+ <a class="card" href="https://www.canva.com" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="display:flex;gap:12px;align-items:center"><img class="logo-tile" src="assets/canva.png" alt="" style="background:none;padding:0"><span><span class="big">Canva</span><br><span style="color:var(--mute)">Web-based · open site</span></span></span></a></div>
+ ${task('Quick game: tap the right tool',done('tools'))}
+ ${qs.map(q=>`<div class="q"><p>${q[1]}</p><div class="chips">${['CapCut','Canva'].map(o=>`<button class="chip ${a[q[0]]&&o===q[2]?'right':''}" data-q="${q[0]}" data-o="${o}" data-a="${q[2]}">${o}</button>`).join('')}</div></div>`).join('')}
+ <p style="color:var(--mute);font-size:15px"><i data-lucide="info"></i> MSDI Studio interns must use Final Cut Pro X or Adobe Premiere Pro.</p>`},
+ mount(el){el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(b.dataset.o===b.dataset.a){const a=D('tools')||{};a[b.dataset.q]=1;D('tools',a);if(a.web&&a.app)finish('tools');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+
+{id:'tutorials',t:'Help videos',say:'Help videos. These are optional. Pick your tool. Then pick only the step you need help with.',
+ html(){const t=D('tut')||'';const T=t?TUTS[t]:null;return `<div class="kick"><i data-lucide="life-buoy"></i>Optional</div><h2>Need help? Watch one step</h2><p class="lead">You can skip this page. Come back any time.</p>
+ ${task('',true)}
+ <p class="big" style="margin:0 0 10px">1. Which tool did you pick?</p>
+ <div class="chips" style="margin-bottom:22px">${['CapCut','Canva'].map(o=>`<button class="chip ${t===o?'right':''}" data-t="${o}">${o}</button>`).join('')}</div>
+ ${T?`<p class="big" style="margin:0 0 10px">2. Pick the step you need</p>
+ ${T.levels.map(L=>`<p style="margin:14px 0 8px;font-weight:700;color:var(--sup)">${L[0]}</p><div class="chips">${L[1].map(i=>`<button class="chip" data-ch="${i}"><i data-lucide="play"></i> ${T.ch[i][0]}</button>`).join('')}</div>`).join('')}
+ <div class="steps"><div class="step"><span class="n">1</span><span>Watch one step.</span></div><div class="step"><span class="n">2</span><span>Pause.</span></div><div class="step"><span class="n">3</span><span>Try it yourself.</span></div></div>`:''}`},
+ mount(el){el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{D('tut',b.dataset.t);render()});
+  el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>openTut(D('tut'),+b.dataset.ch))}},
+{id:'words',t:'Editor words',say:'Memory game. Flip two cards. Match each editing word to its meaning.',
+ html(){return `<div class="kick"><i data-lucide="puzzle"></i>Game</div><h2>Editor words: memory match</h2><p class="lead">Flip two cards. Match the word to its meaning.</p>${task('Match all 5 pairs',done('words'))}<div class="mem" id="mem"></div>`},
+ mount(el){const pairs=[['Cut','Take out a part'],['Transition','Move from one clip to the next'],['Title','Words on the screen'],['Sound effect','A short sound, like a door slam'],['Credits','Names at the end']];
+  let deck=D('deck');if(!deck){deck=pairs.flatMap((p,i)=>[{k:i,s:p[0],w:1},{k:i,s:p[1],w:0}]).sort(()=>Math.random()-.5);D('deck',deck)}
+  const got=new Set(D('got')||[]);let up=[],lock=false;const m=el.querySelector('#mem');
+  const draw=()=>{m.innerHTML=deck.map((c,i)=>`<button data-i="${i}" class="${got.has(c.k)?'got':up.includes(i)?'up':''}" aria-label="${got.has(c.k)||up.includes(i)?esc(c.s):'Hidden card'}">${got.has(c.k)||up.includes(i)?(c.w?'<b>'+c.s+'</b>':c.s):'?'}</button>`).join('');
+   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(lock||up.includes(i)||got.has(deck[i].k))return;up.push(i);draw();
+    if(up.length===2){lock=true;setTimeout(()=>{if(deck[up[0]].k===deck[up[1]].k){got.add(deck[up[0]].k);D('got',[...got])}up=[];lock=false;draw();if(got.size===5)finish('words')},deck[up[0]].k===deck[up[1]].k?350:900)}})};
+  draw()}},
+
+{id:'specs',t:'Pro checklist',say:'The pro checklist. Every video you make needs these nine things. Tap each one.',
+ html(){const g=D('specs')||[];const L=SPECS;return `<div class="kick"><i data-lucide="clipboard-check"></i>Every video, every time</div><h2>The pro checklist</h2><p class="lead">All your videos need these 9 things.</p>${task('Open all 9 cards',done('specs'))}
+ <div class="grid">${L.map((s,i)=>tapCard('s'+i,s[0],s[1],s[2],g.includes('s'+i))).join('')}</div>`},
+ mount(el){reveal('specs',SPECS.map((s,i)=>'s'+i),el)}},
+
+{id:'spot',t:'Spot the problem',say:'Spot the problem. Read each video problem. Tap the checklist item that fixes it.',
+ html(){const a=D('spot')||{};return `<div class="kick"><i data-lucide="search"></i>Game</div><h2>Spot the problem</h2><p class="lead">What is wrong with each video?</p>${task('Fix all 4 videos',done('spot'))}
+ ${SPOT.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="chips">${q[1].map(o=>`<button class="chip ${a[i]&&o===q[2]?'right':''}" data-s="${i}" data-o="${o}">${o}</button>`).join('')}</div></div>`).join('')}`},
+ mount(el){el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;if(b.dataset.o===SPOT[i][2]){const a=D('spot')||{};a[i]=1;D('spot',a);if(Object.keys(a).length===SPOT.length)finish('spot');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+
+{id:'mood',t:'Mood lab',say:'Mood lab. Sound changes how a video feels. Play each sound. Then choose the mood: suspense, excitement, or sadness.',
+ html(){const a=D('mood')||{};return `<div class="kick"><i data-lucide="music"></i>Sound lab</div><h2>What mood is this sound?</h2><p class="lead">Turn your sound on. Play, then pick.</p>${task('Name all 3 moods',done('mood'))}
+ <div class="grid" style="margin-bottom:18px"><div class="card"><b>Suspense</b><br>Something might happen…</div><div class="card"><b>Excitement</b><br>Fast and happy!</div><div class="card"><b>Sadness</b><br>Slow and low.</div></div>
+ ${MOOD.map((m,i)=>`<div class="q"><p><button class="btn sec" data-p="${i}"><i data-lucide="play"></i>Play sound ${'ABC'[i]}</button></p><div class="chips">${['Suspense','Excitement','Sadness'].map(o=>`<button class="chip ${a[i]&&o===m?'right':''}" data-m="${i}" data-o="${o}">${o}</button>`).join('')}</div></div>`).join('')}`},
+ mount(el){el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>play(MOOD[+b.dataset.p]));
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(b.dataset.o===MOOD[i]){const a=D('mood')||{};a[i]=1;D('mood',a);if(Object.keys(a).length===3)finish('mood');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+
+{id:'stages',t:'Your challenge',say:'Your challenge has three stages. Stage one: a thirty second video. Stage two: a sixty second suspense video. Stage three: a ninety second video with three moods. Tap each stage to read it.',
+ html(){const g=D('stages')||[];return `<div class="kick"><i data-lucide="flag"></i>Challenge</div><h2>Your 3-stage challenge</h2><p class="lead">Each stage is a little longer. Tap to open.</p>${task('Open all 3 stages',done('stages'))}
+ <div class="grid">${STAGES.map((s,i)=>tapCard('g'+i,s.ic,`<span style="color:var(--mag);font-family:Audiowide">STAGE ${i+1}</span><br><span class="hl">${s.len}</span>`,`<b>${s.goal}</b><br>${s.more}`,g.includes('g'+i))).join('')}</div>
+ <p class="big" style="margin:26px 0 10px">Every stage: 3 steps</p>
+ <div class="steps"><div class="step"><span class="n">1</span><span><i data-lucide="users"></i> Share ideas with friends.</span></div><div class="step"><span class="n">2</span><span><i data-lucide="map-pin"></i> Walk around campus. Film things.</span></div><div class="step"><span class="n">3</span><span><i data-lucide="library"></i> Find free clips, music and sounds on <a href="https://mixkit.co" target="_blank" rel="noopener">Mixkit</a>.</span></div></div>
+ <label class="l" for="idea">My first idea for Stage 1 (optional)</label><input type="text" id="idea" maxlength="160" autocomplete="off">`},
+ mount(el){reveal('stages',['g0','g1','g2'],el);const i=el.querySelector('#idea');i.value=D('idea')||'';i.oninput=()=>D('idea',i.value)}},
+
+{id:'finish',t:'Finish',say:'You finished the course. Great work. Now start Stage one.',
+ html(){const n=D('name');return `<div class="hero pop"><div><div class="kick"><i data-lucide="award"></i>100% complete</div><h1>${n?esc(n)+', you':'You'} did it!</h1>
+ <p class="lead">You are ready to edit. Start Stage 1: a 30-second video in Canva or CapCut.</p>
+ ${D('idea')?`<div class="card" style="margin-bottom:16px"><b>Your Stage 1 idea:</b><br>${esc(D('idea'))}</div>`:''}
+ <div class="card" style="margin-bottom:16px;border-color:var(--yel)"><b style="color:var(--yel)">Turn in on Google Classroom</b>
+ <p style="margin:6px 0 10px">Copy this. Paste it in your Classroom assignment. Tap <b>Turn in</b>.</p>
+ <pre id="sum" style="white-space:pre-wrap;background:rgba(0,0,0,.45);padding:12px;border-radius:6px;margin:0 0 10px;font:15px/1.5 ui-monospace,monospace">${esc(summary())}</pre>
+ <button class="btn sec" id="cp"><i data-lucide="copy"></i>Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></div>
+ <div class="chips"><a class="btn pri" href="https://mixkit.co" target="_blank" rel="noopener" style="text-decoration:none"><i data-lucide="library"></i>Open Mixkit</a><button class="btn" id="toStages"><i data-lucide="flag"></i>See the stages</button></div></div>
+ <svg class="art" viewBox="0 0 300 240" role="img" aria-label="Award ribbon"><circle cx="150" cy="100" r="80" fill="var(--rec)"/><circle cx="150" cy="100" r="58" fill="var(--bg)"/><path d="M122 100l20 20 38-42" fill="none" stroke="var(--sup)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 160l-20 70 40-18 18 26 20-70zM200 160l20 70-40-18-18 26-20-70z" fill="var(--sup)"/></svg></div>`},
+ mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();el.querySelector('#cp').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);el.querySelector('#cpok').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(el.querySelector('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);el.querySelector('#cpok').textContent='Selected — press Ctrl+C'}};el.querySelector('#toStages').onclick=()=>go(P.findIndex(p=>p.id==='stages'))}}
+];
+
+const SPECS=[['monitor','Landscape footage only','Hold the camera sideways, not tall.'],['music','Balanced audio + music','Music is quieter than voices.'],['badge-check','Brand (logo) placement','Put your logo on screen.'],['lightbulb','Good lighting','Faces are bright and easy to see.'],['mic','Clear audio','No wind or noise. Easy to hear.'],['list','End credits','Names at the end.'],['arrow-right-left','Smooth transitions and cuts','Clips change nicely, no jumps.'],['clapperboard','Title screen or intro','Show the name at the start.'],['type','Titles','Words on screen to explain.']];
+const SPOT=[['The video was filmed tall on a phone.',['Landscape footage only','End credits','Titles'],'Landscape footage only'],['The music is so loud you cannot hear the talking.',['Good lighting','Balanced audio + music','Brand placement'],'Balanced audio + music'],['It is too dark to see the faces.',['Titles','Clear audio','Good lighting'],'Good lighting'],['The video starts with no name. Nobody knows what it is.',['Title screen or intro','End credits','Landscape footage only'],'Title screen or intro']];
+const MOOD=['Excitement','Sadness','Suspense'];
+const CUTQ=[['A boxer trains for weeks. You see it all in 1 minute of short clips.',['Montage','J-cut','Standard cut'],'Montage'],
+['You hear the school bell BEFORE you see the school.',['L-cut','J-cut','Match cut'],'J-cut'],
+['Show the hero running. Then the bomb timer. Then the hero. Then the timer.',['Cross-cutting','Cutaway','Jump cut'],'Cross-cutting'],
+['A kid kicks a ball up high. In the next scene it becomes the full moon.',['Match cut','Montage','Standard cut'],'Match cut'],
+['One friend keeps talking while we see the other friend listening.',['L-cut','Jump cut','Cutaway'],'L-cut']];
+/* Edpuzzle-style stops: s/e = seconds; q = [question, options, answer index(es), hint, after] */
+const VIDS={
+v1:{id:'t7OHvkQtaME',title:'Video Editing 101 – The Basics',by:'Videomaker',mins:'7 min',segs:[
+ {s:12,e:41,l:'What is editing?',qs:[{q:'Good editing is…',o:['Easy to notice','Almost invisible','Very loud'],a:1,h:'Listen again: editing can be "virtually undetectable".'}]},
+ {s:41,e:142,l:'Screen direction',qs:[{q:'A man walks left → right. In the next shot he walks right → left. What is wrong?',o:['The screen direction changed','The music is too loud','The video is too short'],a:0,h:'Watch which way he walks in each shot.'},
+  {q:'How can you fix it?',o:['Add a neutral shot (he walks toward the camera)','Make it black and white','Add more music'],a:0,h:'The video adds a shot of him walking toward the camera.'}]},
+ {s:142,e:252,l:'Timing',qs:[{q:'Shots stay on screen too long. How does it feel?',o:['Slow and boring','Exciting','Scary'],a:0,h:'Think about the first example clip.'},
+  {q:'Editors often cut to…',o:['The beat of the music','The clock','Random times'],a:0,h:'Listen for the word "beat".'}]},
+ {s:252,e:292,l:'Lagging lull',qs:[{q:'The man stops before he turns the handle. How do you fix it?',o:['Cut to a new shot right when he turns the handle','Make the clip longer','Delete the door'],a:0,h:'Cut at the moment of the action.'}]},
+ {s:292,e:385,l:'Continuity',qs:[{q:'What changed between the shots? Tap all 4, then Check.',o:['Ice in the glass','Shirt sleeves','His glasses','Level of the tea','The table','The window'],a:[0,1,2,3],h:'Look at the drink, his arms and his face.'},
+  {q:'This kind of mistake is called…',o:['A continuity error','A J-cut','A montage'],a:0,h:'It is the name of this chapter.'}]},
+ {s:385,e:448,l:'Jump cut',qs:[{q:'To avoid a jump cut by accident, move the camera more than…',o:['30°','5°','1°'],a:0,h:'Listen for the number of degrees.',x:'Next video: some editors use jump cuts on purpose. By accident = mistake. On purpose = style!'}]}]},
+v2:{id:'Wv3Hmf2Dxlo',title:'9 Cuts Every Video Editor Should Know',by:'Shutterstock Tutorials',mins:'5 min',segs:[
+ {s:0,e:42,l:'1 · Standard cut',qs:[{q:'A standard cut is…',o:['Two clips put together, no tricks','A cut with a big effect','A cut with only music'],a:0,h:'"No flair, no fuss."'}]},
+ {s:42,e:66,l:'2 · Jump cut',qs:[{q:'A jump cut on purpose can show…',o:['Time passing quickly','Two people talking','Where you are'],a:0,h:'It speeds up time.',x:'Remember Video 1? A jump cut by accident looks like a mistake. On purpose, it is a style.'}]},
+ {s:66,e:100,l:'3 · J-cut',qs:[{q:'In a J-cut, you hear the next scene…',o:['Before you see it','After it ends','Never'],a:0,h:'The sound "leads into" the next scene.'}]},
+ {s:100,e:125,l:'4 · L-cut',qs:[{q:'L-cuts are great for…',o:['Conversations','Explosions','Title screens'],a:0,h:'Two characters talking.'}]},
+ {s:125,e:149,l:'5 · Cut on action',qs:[{q:'When do you cut?',o:['When someone moves','When nothing happens','At a random time'],a:0,h:'A head turn, getting up, walking…'}]},
+ {s:149,e:178,l:'6 · Cross-cutting',qs:[{q:'Cross-cutting shows…',o:['Two stories at the same time','One long shot','The credits'],a:0,h:'It is also called parallel editing.'}]},
+ {s:178,e:208,l:'7 · Cutaway / B-roll',qs:[{q:'A cutaway shows…',o:['Where you are','The end credits','Your logo'],a:0,h:'He shows his environment.'}]},
+ {s:208,e:252,l:'8 · Montage',qs:[{q:'A montage is good for showing…',o:['Change over time, like training','One quick moment','Silence'],a:0,h:'Sports movies use it a lot.'}]},
+ {s:252,e:308,l:'9 · Match cut',qs:[{q:'A match cut connects two scenes with…',o:['A matching action or shape','A black screen','A loud noise'],a:0,h:'The action "follows into the next frame".'}]}]}};
+const TUTS={
+CapCut:{id:'j5_471mO14c',title:'CapCut for beginners',ch:[['Start a project',23,90],['Bring in clips',90,167],['Trim clips',167,271],['Add transitions',323,376],['Add music',576,650],['Auto captions',650,754],['Add text',754,810],['Export',810,842]],
+ levels:[['Level 1 · Start',[0,1]],['Level 2 · Edit',[2,3]],['Level 3 · Finish',[4,5,6,7]]]},
+Canva:{id:'_-m-WHN4sq8',title:'Canva video editing',ch:[['Start a video project',37,86],['Upload clips',86,108],['Cut clips (split)',108,142],['Transitions + titles',142,182],['Background music',182,205],['Download (MP4)',205,222]],
+ levels:[['Level 1 · Start',[0,1]],['Level 2 · Edit',[2,3]],['Level 3 · Finish',[4,5]]]}};
+
+/* ---------- video page + popup player ---------- */
+const passed=k=>D('vp_'+k)||[];
+function videoPage(k,V,tag){const p=passed(k),n=V.segs.length,all=p.length>=n;
+ return `<div class="kick"><i data-lucide="circle-play"></i>${tag}</div><h2>${V.title}</h2><p class="lead">The video stops ${n} times to ask you a question.</p>${task('Watch and answer every stop',done(k))}
+ <div class="vcard" style="--thumb:url(https://i.ytimg.com/vi/${V.id}/hqdefault.jpg)"><div><h3>${all?'All stops done!':p.length?'Keep going — stop '+(p.length+1)+' of '+n:'Ready?'}</h3><span class="m">${V.by} · ${V.mins} · captions on</span>
+ <div class="dots">${V.segs.map((s,i)=>`<span class="dot ${p.includes(i)?'ok':i===p.length?'now':''}" title="${esc(s.l)}">${p.includes(i)?'✓':i+1}</span>`).join('')}</div></div>
+ <button class="btn pri" id="openV"><i data-lucide="${all?'rotate-ccw':'play'}"></i>${all?'Watch again':p.length?'Continue':'Start video'}</button></div>
+ <div class="steps"><div class="step"><span class="n">1</span><span><b>Before</b><br>Headphones on.</span></div><div class="step"><span class="n">2</span><span><b>While</b><br>Watch one part. Answer.</span></div><div class="step"><span class="n">3</span><span><b>Stuck?</b><br>Tap <i>Rewatch</i> or slow it down.</span></div></div>`}
+function mountVideoPage(el,k){el.querySelector('#openV').onclick=()=>openQuiz(k)}
+
+let YP=null,PV=null,tick=null,rate=1;
+const pv=document.getElementById('pv'),pvp=document.getElementById('pvp'),rail=document.getElementById('rail');
+function ytAPI(){if(window.YT&&window.YT.Player)return Promise.resolve();return new Promise(res=>{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{pvp.innerHTML='<div class="qp">The video player could not load. Check your internet, then close and try again.</div>'};document.head.appendChild(s)}})}
+async function openPlayer(cfg){PV=cfg;pv.classList.add('on');document.body.style.overflow='hidden';document.getElementById('pvt').textContent=cfg.title;
+ pvp.innerHTML='<p class="now-l">Loading video…</p>';rail.innerHTML='';
+ await ytAPI();if(!PV)return;
+ document.getElementById('ytbox').outerHTML='<div id="ytbox"></div>';
+ YP=new window.YT.Player('ytbox',{host:'https://www.youtube-nocookie.com',videoId:cfg.vid,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'en',hl:'en',disablekb:1,iv_load_policy:3},
+  events:{onReady:()=>cfg.ready(),onStateChange:e=>{if(e.data===0&&PV&&PV.ended)PV.ended()}}});
+ icons()}
+function closePlayer(){clearInterval(tick);try{YP&&YP.destroy()}catch(e){}YP=null;const c=PV;PV=null;pv.classList.remove('on');document.body.style.overflow='';render();c&&c.btn&&setTimeout(()=>{const b=document.getElementById('openV');b&&b.focus()},50)}
+document.getElementById('pvx').onclick=closePlayer;
+function playRange(s,e){try{YP.loadVideoById({videoId:PV.vid,startSeconds:s,endSeconds:e});YP.setPlaybackRate(rate)}catch(err){}
+ clearInterval(tick);tick=setInterval(()=>{if(!YP||!YP.getCurrentTime)return;const t=YP.getCurrentTime();
+  if(t>e+.6){YP.pauseVideo();clearInterval(tick);PV&&PV.ended&&PV.ended()}else if(t<s-1.5){YP.seekTo(s,true)}},300)}
+const ctlBar=(extra)=>`<div class="ctl">${extra||''}<button class="btn" id="spd"><i data-lucide="gauge"></i>Speed: ${rate===1?'normal':'slow'}</button></div>`;
+function bindSpd(){const b=document.getElementById('spd');b&&(b.onclick=()=>{rate=rate===1?.75:1;try{YP.setPlaybackRate(rate)}catch(e){}b.innerHTML='<i data-lucide="gauge"></i>Speed: '+(rate===1?'normal':'slow');icons()})}
+
+function openQuiz(k){const V=VIDS[k];let seg=Math.min(passed(k).length,V.segs.length-1),qi=0,picked=new Set();
+ const drawRail=()=>{const p=passed(k);rail.innerHTML=V.segs.map((s,i)=>{const ok=p.includes(i),open=ok||i===p.length;return `<button data-sg="${i}" class="${i===seg?'now':ok?'ok':''}" ${open?'':'disabled'}>${ok?'✓':open?'▶':'🔒'} ${esc(s.l)}</button>`}).join('');
+  rail.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{seg=+b.dataset.sg;watch()})};
+ const watch=()=>{qi=0;PV.ended=ask;drawRail();const S=V.segs[seg];
+  pvp.innerHTML=`<p class="now-l">Part ${seg+1} of ${V.segs.length}: <b>${esc(S.l)}</b></p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Rewatch part</button><button class="btn" id="sk"><i data-lucide="circle-help"></i>Go to question</button>`)}`;
+  playRange(S.s,S.e);document.getElementById('rw').onclick=()=>playRange(S.s,S.e);
+  const sk=document.getElementById('sk');passed(k).includes(seg)?sk.onclick=ask:sk.remove();bindSpd();icons()};
+ const ask=()=>{try{YP.pauseVideo()}catch(e){}clearInterval(tick);PV.ended=null;const S=V.segs[seg],Q=S.qs[qi],multi=Array.isArray(Q.a);picked=new Set();
+  pvp.innerHTML=`<div class="qp pop"><div class="lab">Stop ${seg+1} · Question ${qi+1} of ${S.qs.length}</div><p class="qq">${Q.q}</p>
+  <div class="opts">${Q.o.map((o,i)=>`<button class="chip" data-a="${i}">${o}</button>`).join('')}</div>
+  ${multi?'<p style="margin:12px 0 0"><button class="btn pri" id="chk">Check</button></p>':''}<div id="fb"></div></div>`;
+  const fb=pvp.querySelector('#fb');
+  const right=()=>{pvp.querySelectorAll('[data-a]').forEach(b=>{b.disabled=true;if(multi?Q.a.includes(+b.dataset.a):+b.dataset.a===Q.a)b.classList.add('right')});
+   const lastQ=qi===S.qs.length-1,lastS=seg===V.segs.length-1;
+   if(lastQ){const p=passed(k);if(!p.includes(seg)){p.push(seg);D('vp_'+k,p)}if(passed(k).length>=V.segs.length)S.done=1}
+   fb.innerHTML=`<div class="fb g">Yes! ${Q.x?esc(Q.x):''}</div><p style="margin:12px 0 0"><button class="btn pri" id="go2">${!lastQ?'Next question':lastS?'Finish video':'Keep watching'} <i data-lucide="chevron-right"></i></button></p>`;
+   drawRail();icons();
+   document.getElementById('go2').onclick=()=>{if(!lastQ){qi++;ask();return}
+    const all=passed(k).length>=V.segs.length;
+    if(all&&lastS){finish(k,true);pvp.innerHTML=`<div class="qp pop"><p class="qq">Video complete!</p><p>You answered every stop. Close the video and tap Next.</p><button class="btn pri" id="cl">Close video</button></div>`;document.getElementById('cl').onclick=closePlayer;drawRail();return}
+    seg=all?seg+1:passed(k).length;watch()}};
+  const wrong=b=>{const ms=D('miss_'+k)||[],key=seg+'-'+qi;if(!ms.includes(key)){ms.push(key);D('miss_'+k,ms)}if(b){b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}
+   fb.innerHTML=`<div class="fb b">Not yet. Hint: ${esc(Q.h)}</div><p style="margin:12px 0 0"><button class="btn" id="rw2"><i data-lucide="rotate-ccw"></i>Rewatch this part</button></p>`;icons();
+   document.getElementById('rw2').onclick=()=>watch()};
+  pvp.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;
+   if(multi){picked.has(i)?picked.delete(i):picked.add(i);b.classList.toggle('sel')}else{i===Q.a?right():wrong(b)}});
+  if(multi)document.getElementById('chk').onclick=()=>{const ok=picked.size===Q.a.length&&Q.a.every(x=>picked.has(x));ok?right():wrong()};
+  pvp.querySelector('.qp').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ openPlayer({vid:V.id,title:V.title,btn:1,ready:()=>{if(passed(k).length>=V.segs.length)seg=0;watch()}})}
+
+function openTut(t,ci){const T=TUTS[t];let c=ci;
+ const go=()=>{const C=T.ch[c];rail.innerHTML=T.ch.map((x,i)=>`<button data-c2="${i}" class="${i===c?'now':''}">${esc(x[0])}</button>`).join('');
+  rail.querySelectorAll('[data-c2]').forEach(b=>b.onclick=()=>{c=+b.dataset.c2;go()});
+  PV.ended=()=>{pvp.innerHTML=`<p class="now-l">Done: <b>${esc(C[0])}</b>. Now pause and try it yourself!</p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Watch again</button>${c<T.ch.length-1?'<button class="btn pri" id="nx">Next step <i data-lucide="chevron-right"></i></button>':''}`)}`;
+   document.getElementById('rw').onclick=go;const nx=document.getElementById('nx');nx&&(nx.onclick=()=>{c++;go()});bindSpd();icons()};
+  pvp.innerHTML=`<p class="now-l">Step: <b>${esc(C[0])}</b></p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Restart step</button>`)}`;
+  document.getElementById('rw').onclick=go;bindSpd();icons();playRange(C[1],C[2])};
+ openPlayer({vid:T.id,title:T.title,ready:go})}
+const STAGES=[{len:'30 seconds',ic:'clock-3',goal:'Make a 30-second video.',more:'Use Canva or CapCut. Film new clips or use stock clips, music and sounds.'},
+{len:'60 seconds',ic:'eye-off',goal:'Make a 60-second suspense video.',more:'Mix your own clips with stock clips. Use sound to make it feel tense.'},
+{len:'90 seconds',ic:'drama',goal:'Make a 90-second story with 3 moods.',more:'Suspense, then excitement, then sadness. Use transitions and sounds to change the mood.'}];
+
+/* completion summary for Google Classroom */
+function summary(){const n=(D('name')||'').trim()||'(no name)';const pages=P.filter(p=>S.done[p.id]).length;
+ const vs=['v1','v2'].map(k=>{const V=VIDS[k],q=V.segs.reduce((a,s)=>a+s.qs.length,0),m=(D('miss_'+k)||[]).length;return `${k==='v1'?'Video 1':'Video 2'}: ${passed(k).length}/${V.segs.length} stops, ${Math.max(0,q-m)}/${q} right on first try`});
+ const raw=n.toLowerCase()+'|'+pages+'|'+vs.join('|')+'|pflx-ve';let h=5381;for(const c of raw)h=((h<<5)+h+c.charCodeAt(0))>>>0;
+ return `Intro to Video Editing — COMPLETE\nName: ${n}\nPages: ${pages}/${P.length}\n${vs.join('\n')}\nStage 1 idea: ${(D('idea')||'—').trim()}\nCode: VE-${h.toString(36).toUpperCase().slice(0,6)}`}
+/* sound lab via Web Audio */
+let ac=null;
+function play(m){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ const t0=ac.currentTime+.05;
+ const note=(f,s,d,type,g)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,t0+s);v.gain.linearRampToValueAtTime(g,t0+s+.02);v.gain.exponentialRampToValueAtTime(.0001,t0+s+d);o.connect(v).connect(ac.destination);o.start(t0+s);o.stop(t0+s+d+.05)};
+ if(m==='Excitement'){const seq=[523,659,784,1047,784,659,523,659,784,1047,1319,1047];seq.forEach((f,i)=>note(f,i*.14,.13,'square',.06));[0,.56,1.12].forEach(s=>note(131,s,.25,'triangle',.25))}
+ else if(m==='Sadness'){[440,392,349,330,294].forEach((f,i)=>{note(f,i*.75,.9,'triangle',.18);note(f/2,i*.75,.9,'sine',.12)})}
+ else{note(55,0,4,'sawtooth',.05);note(58,0,4,'sine',.15);[0,.85,1.7,2.55,3.4].forEach(s=>{note(70,s,.18,'sine',.5);note(65,s+.22,.18,'sine',.35)})}}
+
+/* core */
+const done=id=>!!S.done[id];
+const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&p.id!=='tutorials');return i<0?P.length-1:i};
+const reach=i=>i<=Math.max(firstOpen(),S.cur);
+function finish(id,quiet){if(!S.done[id]){S.done[id]=true;save()}if(!quiet)render(true);else bar()}
+function go(i){if(i<0||i>=P.length||!reach(i))return;S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
+function bar(){
+ if(P[S.cur].id==='tutorials'&&!S.done.tutorials){S.done.tutorials=true;save()}
+ const n=P.filter(p=>S.done[p.id]).length,pc=Math.round(n/P.length*100);
+ document.getElementById('pct').textContent=pc+'%';
+ const tr=document.getElementById('track');
+ tr.innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
+ tr.setAttribute('title',pc+'% complete');
+ const nx=document.getElementById('next'),last=S.cur===P.length-1;
+ nx.disabled=!S.done[P[S.cur].id]||last;
+ nx.innerHTML=S.done[P[S.cur].id]?'Next<i data-lucide="chevron-right"></i>':'<i data-lucide="lock"></i>Next';
+ nx.style.visibility=last?'hidden':'visible';
+ document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
+ document.getElementById('tocList').innerHTML=P.map((p,i)=>`<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st"><i data-lucide="${S.done[p.id]?'circle-check':reach(i)?'circle':'lock'}"></i></span>${i+1}. ${p.t}</button>`).join('');
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)});
+ icons();
+}
+const BG={v1:'studio-room',v2:'studio-room',namecut:'studio-room',tools:'editor-desk',tutorials:'editor-desk',stages:'editor-desk',mood:'studio-room',finish:'studio-room'};
+function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url(assets/'+(BG[p.id]||'studio-greenscreen')+'.jpg)');el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
+
+/* read aloud */
+function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
+document.getElementById('say').onclick=()=>{try{stopSay();const u=new SpeechSynthesisUtterance(P[S.cur].say);u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+document.getElementById('next').onclick=()=>go(S.cur+1);
+document.getElementById('back').onclick=()=>go(S.cur-1);
+const dr=document.getElementById('drawer'),dim=document.getElementById('dim');
+const closeD=()=>{dr.classList.remove('on');dim.classList.remove('on')};
+document.getElementById('menuBtn').onclick=()=>{dr.classList.add('on');dim.classList.add('on')};
+dim.onclick=closeD;
+const md=document.getElementById('modal');
+document.getElementById('resetBtn').onclick=()=>{closeD();md.classList.add('on')};
+document.getElementById('noReset').onclick=()=>md.classList.remove('on');
+document.getElementById('yesReset').onclick=()=>{S={cur:0,done:{},d:{}};save();md.classList.remove('on');render()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(pv.classList.contains('on')){if(e.key==='Escape')closePlayer();return}if(e.key==='Escape'){closeD();md.classList.remove('on')}
+ if(e.key==='ArrowRight'&&S.done[P[S.cur].id])go(S.cur+1);if(e.key==='ArrowLeft')go(S.cur-1)});
+if(!reach(S.cur))S.cur=firstOpen();
+render();
+}
+</script>
+</body>
+</html>
