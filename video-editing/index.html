@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intro to Video Editing</title>
+<link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=Sansita:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +32,8 @@ svg.lucide{width:1.25em;height:1.25em;vertical-align:-.25em;stroke-width:2.2}
 header{position:sticky;top:0;z-index:5;background:rgba(5,11,25,.92);border-bottom:2px solid var(--frame);box-shadow:0 0 16px rgba(63,240,255,.35);padding:10px max(4vw,14px) 12px}
 .hrow{display:flex;align-items:center;gap:12px}
 .brand{font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px;color:var(--frame)}
-.brand img{width:28px;height:auto;flex:none}
+.brand img{width:28px;height:auto;flex:none}.brand img.pflxw{width:clamp(96px,14vw,150px)}.bdiv{width:1px;height:20px;background:var(--line);flex:none}
+@media(max-width:480px){.brand img.pflxw{width:84px}.brand .bdiv,.brand img:not(.pflxw){display:none}}
 .pct{font-weight:700;font-size:15px;background:var(--mag);color:#fff;border-radius:99px;padding:4px 12px;white-space:nowrap}
 .menu{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-weight:600;font-size:15px}
 .track{position:relative;display:flex;gap:3px;margin-top:10px;height:14px}
@@ -148,7 +150,7 @@ details.more summary{min-height:48px;display:flex;align-items:center;gap:8px;fon
 <header>
   <div class="hrow">
     <button class="menu" id="menuBtn" aria-label="Open contents"><i data-lucide="list"></i>Contents</button>
-    <div class="brand"><img src="assets/laptop.png" alt="">Video Editing</div>
+    <div class="brand"><img class="pflxw" src="assets/pflx-wordmark.png" alt="Prototype FLX"><span class="bdiv"></span><img src="assets/laptop.png" alt="">Video Editing</div>
     <div class="pct" id="pct">0%</div>
   </div>
   <div class="track" id="track" aria-hidden="true"></div>
@@ -200,7 +202,7 @@ function reveal(pid,ids,el,need){
 
 const P=[
 {id:'welcome',t:'Welcome',say:'Welcome, editor. In this course you learn how to edit videos. Finish each page to unlock the next one. Your progress saves.',
- html(){return `<div style="text-align:center;padding:10px 0 4px"><div class="kick" style="justify-content:center"><i data-lucide="clapperboard"></i>PFLX Studio Course</div>
+ html(){return `<div style="text-align:center;padding:10px 0 4px"><img src="assets/pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(63,240,255,.5))"><div class="kick" style="justify-content:center;display:flex"><i data-lucide="clapperboard"></i>PFLX Studio Course</div>
  <p class="tbig">INTRO TO</p>
  <h1 style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap">Video Editing <img src="assets/laptop.png" alt="" style="width:clamp(56px,9vw,96px);height:auto"></h1>
  <p class="lead" style="margin:18px auto 22px">Learn to cut clips into a story. One small step per page.</p>
@@ -313,7 +315,7 @@ const P=[
  <pre id="sum" style="white-space:pre-wrap;background:rgba(0,0,0,.45);padding:12px;border-radius:6px;margin:0 0 10px;font:15px/1.5 ui-monospace,monospace">${esc(summary())}</pre>
  <button class="btn sec" id="cp"><i data-lucide="copy"></i>Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></div>
  <div class="chips"><a class="btn pri" href="https://mixkit.co" target="_blank" rel="noopener" style="text-decoration:none"><i data-lucide="library"></i>Open Mixkit</a><button class="btn" id="toStages"><i data-lucide="flag"></i>See the stages</button></div></div>
- <svg class="art" viewBox="0 0 300 240" role="img" aria-label="Award ribbon"><circle cx="150" cy="100" r="80" fill="var(--rec)"/><circle cx="150" cy="100" r="58" fill="var(--bg)"/><path d="M122 100l20 20 38-42" fill="none" stroke="var(--sup)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 160l-20 70 40-18 18 26 20-70zM200 160l20 70-40-18-18 26-20-70z" fill="var(--sup)"/></svg></div>`},
+ <div style="text-align:center"><img src="assets/pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">Video Editing · Complete</p></div></div>`},
  mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();el.querySelector('#cp').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);el.querySelector('#cpok').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(el.querySelector('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);el.querySelector('#cpok').textContent='Selected — press Ctrl+C'}};el.querySelector('#toStages').onclick=()=>go(P.findIndex(p=>p.id==='stages'))}}
 ];
 
@@ -371,13 +373,15 @@ async function openPlayer(cfg){PV=cfg;pv.classList.add('on');document.body.style
  await ytAPI();if(!PV)return;
  document.getElementById('ytbox').outerHTML='<div id="ytbox"></div>';
  YP=new window.YT.Player('ytbox',{host:'https://www.youtube-nocookie.com',videoId:cfg.vid,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:1,cc_lang_pref:'en',hl:'en',disablekb:1,iv_load_policy:3},
-  events:{onReady:()=>cfg.ready(),onStateChange:e=>{if(e.data===0&&PV&&PV.ended)PV.ended()}}});
+  events:{onReady:()=>cfg.ready(),onStateChange:e=>{if(e.data===0&&PV&&PV.ended&&PV.armed){clearInterval(tick);PV.ended()}}}});
  icons()}
 function closePlayer(){clearInterval(tick);try{YP&&YP.destroy()}catch(e){}YP=null;const c=PV;PV=null;pv.classList.remove('on');document.body.style.overflow='';render();c&&c.btn&&setTimeout(()=>{const b=document.getElementById('openV');b&&b.focus()},50)}
 document.getElementById('pvx').onclick=closePlayer;
-function playRange(s,e){try{YP.loadVideoById({videoId:PV.vid,startSeconds:s,endSeconds:e});YP.setPlaybackRate(rate)}catch(err){}
- clearInterval(tick);tick=setInterval(()=>{if(!YP||!YP.getCurrentTime)return;const t=YP.getCurrentTime();
-  if(t>e+.6){YP.pauseVideo();clearInterval(tick);PV&&PV.ended&&PV.ended()}else if(t<s-1.5){YP.seekTo(s,true)}},300)}
+function playRange(s,e){if(!YP||!PV)return;PV.segEnd=e;PV.armed=false;
+ try{YP.seekTo(s,true);YP.playVideo();YP.setPlaybackRate(rate)}catch(err){}
+ clearInterval(tick);tick=setInterval(()=>{if(!YP||!YP.getCurrentTime||!PV)return;const t=YP.getCurrentTime();
+  if(t>=s-1&&t<e)PV.armed=true;
+  if(PV.armed&&t>=e){YP.pauseVideo();clearInterval(tick);PV.ended&&PV.ended()}else if(t<s-1.5||(!PV.armed&&t>e+3)){YP.seekTo(s,true)}},250)}
 const ctlBar=(extra)=>`<div class="ctl">${extra||''}<button class="btn" id="spd"><i data-lucide="gauge"></i>Speed: ${rate===1?'normal':'slow'}</button></div>`;
 function bindSpd(){const b=document.getElementById('spd');b&&(b.onclick=()=>{rate=rate===1?.75:1;try{YP.setPlaybackRate(rate)}catch(e){}b.innerHTML='<i data-lucide="gauge"></i>Speed: '+(rate===1?'normal':'slow');icons()})}
 
