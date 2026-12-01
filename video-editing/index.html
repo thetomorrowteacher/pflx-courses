@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Intro to Video Editing</title>
+<title>Video Editing + Sound Design</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&family=Sansita:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
@@ -153,6 +153,11 @@ details.more summary{min-height:48px;display:flex;align-items:center;gap:8px;fon
 .drop.over{background:rgba(35,229,255,.18)}.drop small{color:var(--mute)}
 textarea{width:100%;font:inherit;font-size:17px;border-radius:10px;border:2px solid var(--line);background:rgba(5,12,28,.8);color:var(--ink);padding:12px 14px}
 input[type=text]{background:rgba(5,12,28,.8)}
+.seg.ustart{margin-left:8px}
+.toch{margin:14px 0 4px;padding:0 12px;font-family:Audiowide,sans-serif;font-size:13px;color:var(--mag)}
+.ulist{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:640px;margin:0 auto 20px}
+.ulist span{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-weight:600}
+.ulist b{width:24px;height:24px;border-radius:50%;background:var(--frame);color:var(--recInk);display:grid;place-items:center;font-size:13px}.ulist small{color:var(--mute);font-weight:400}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -160,7 +165,7 @@ input[type=text]{background:rgba(5,12,28,.8)}
 <header>
   <div class="hrow">
     <button class="menu" id="menuBtn" aria-label="Open contents"><i data-lucide="list"></i>Contents</button>
-    <div class="brand"><img class="pflxw" src="assets/pflx-wordmark.png" alt="Prototype FLX"><span class="bdiv"></span><img src="assets/laptop.png" alt="">Video Editing</div>
+    <div class="brand"><img class="pflxw" src="assets/pflx-wordmark.png" alt="Prototype FLX"><span class="bdiv"></span><img src="assets/laptop.png" alt=""><span id="uname">Video + Sound</span></div>
     <div class="pct" id="pct">0%</div>
   </div>
   <div class="track" id="track" aria-hidden="true"></div>
@@ -211,11 +216,12 @@ function reveal(pid,ids,el,need){
 }
 
 const P=[
-{id:'welcome',t:'Welcome',say:'Welcome, editor. In this course you learn how to edit videos. Finish each page to unlock the next one. Your progress saves.',
+{id:'welcome',t:'Welcome',say:'Welcome, creator. In this course you learn video editing and sound design, in four units. Finish each page to unlock the next one. Your progress saves.',
  html(){return `<div style="text-align:center;padding:10px 0 4px"><img src="assets/pflx-emblem.png" alt="Prototype FLX" style="width:clamp(84px,12vw,120px);height:auto;filter:drop-shadow(0 0 12px rgba(63,240,255,.5))"><div class="kick" style="justify-content:center;display:flex"><i data-lucide="clapperboard"></i>PFLX Studio Course</div>
  <p class="tbig">INTRO TO</p>
  <h1 style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap">Video Editing <img src="assets/laptop.png" alt="" style="width:clamp(56px,9vw,96px);height:auto"></h1>
- <p class="lead" style="margin:18px auto 22px">Learn to cut clips into a story. One small step per page.</p>
+ <p class="tbig" style="margin-top:6px">&amp; SOUND DESIGN</p>
+ <p class="lead" style="margin:18px auto 22px">4 units. Cut clips into a story, then make it sound amazing.</p>
  <div style="max-width:420px;margin:0 auto;text-align:left"><label class="l" for="nm">Your name (optional)</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
  <p style="margin-top:22px"><button class="btn pri" id="go" style="min-width:200px"><i data-lucide="play"></i>Start</button></p></div>`},
  mount(el){const n=el.querySelector('#nm');n.value=D('name')||'';n.oninput=()=>D('name',n.value);el.querySelector('#go').onclick=()=>{finish('welcome');go(1)}}},
@@ -223,7 +229,7 @@ const P=[
 {id:'goals',t:'Your goals',say:'Your three goals. Tap each card to open it. Heads up: there is a final quiz at the end. Ten questions, thirty seconds each. You need seven right, or you review the module again.',
  html(){const g=D('goals')||[];return `<div class="kick"><i data-lucide="target"></i>Mission goals</div><h2>What will you learn?</h2><p class="lead">Tap each card.</p>${task('Open all 3 cards',done('goals'))}
 <div class="warn" style="max-width:none;margin:0 0 20px"><i data-lucide="triangle-alert"></i><div><b>Heads up! Final quiz at the end.</b><br>10 questions · 30 seconds each · you need <b>7 / 10 (70%)</b>.<br>Under 70%? You review the whole module again. <b>So pay attention!</b></div></div>
- <div class="grid">${tapCard('a','scissors','Edit video','Learn how editors cut and join clips.',g.includes('a'))}${tapCard('b','palette','Find your style','Try ideas. Make it look and sound like you.',g.includes('b'))}${tapCard('c','compass','Find your strengths','See what you like and what you are good at.',g.includes('c'))}</div>`},
+ <div class="grid">${tapCard('a','scissors','Edit video','Learn how editors cut and join clips.',g.includes('a'))}${tapCard('b','audio-lines','Design sound','Use music and sound to make people feel.',g.includes('b'))}${tapCard('c','compass','Find your style','Try ideas. See what you are good at.',g.includes('c'))}</div>`},
  mount(el){reveal('goals',['a','b','c'],el)}},
 
 {id:'questions',t:'Big questions',say:'Three big questions. Think about them while you learn. Tap each one.',
@@ -272,7 +278,7 @@ const P=[
  <p style="color:var(--mute);font-size:15px"><i data-lucide="info"></i> MSDI Studio interns must use Final Cut Pro X or Adobe Premiere Pro.</p>`},
  mount(el){el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(b.dataset.o===b.dataset.a){const a=D('tools')||{};a[b.dataset.q]=1;D('tools',a);if(a.web&&a.app)finish('tools');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
 
-{id:'tutorials',t:'Help videos',say:'Help videos. These are optional. Pick your tool. Then pick only the step you need help with.',
+{id:'tutorials',opt:1,t:'Help videos',say:'Help videos. These are optional. Pick your tool. Then pick only the step you need help with.',
  html(){const t=D('tut')||'';const T=t?TUTS[t]:null;return `<div class="kick"><i data-lucide="life-buoy"></i>Optional</div><h2>Need help? Watch one step</h2><p class="lead">You can skip this page. Come back any time.</p>
  ${task('',true)}
  <p class="big" style="margin:0 0 10px">1. Which tool did you pick?</p>
@@ -338,18 +344,68 @@ const P=[
  <textarea id="sref" rows="4" maxlength="1500"></textarea>
  <p style="margin:18px 0 0"><button class="btn pri" id="ssend"><i data-lucide="send"></i>Submit</button> <span id="smsg" style="font-weight:600"></span></p>`},
  mount(el){mountSubmit(el)}},
-{id:'finish',t:'Finish',say:'You finished the course. Great work. Now start Stage one.',
+{id:'finish',t:'Finish',say:'You finished all four units. Great work. Now start Stage one.',
  html(){const n=D('name');return `<div class="hero pop"><div><div class="kick"><i data-lucide="award"></i>100% complete</div><h1>${n?esc(n)+', you':'You'} did it!</h1>
- <p class="lead">You are ready to edit. Start Stage 1: a 30-second video in Canva or CapCut.</p>
+ <p class="lead">You are ready to edit video and design sound. Start Stage 1: a 30-second video with sound design.</p>
  ${D('idea')?`<div class="card" style="margin-bottom:16px"><b>Your Stage 1 idea:</b><br>${esc(D('idea'))}</div>`:''}
  <div class="card" style="margin-bottom:16px;border-color:var(--yel)"><b style="color:var(--yel)">Turn in on Google Classroom</b>
  <p style="margin:6px 0 10px">Copy this. Paste it in your Classroom assignment. Tap <b>Turn in</b>.</p>
  <pre id="sum" style="white-space:pre-wrap;background:rgba(0,0,0,.45);padding:12px;border-radius:6px;margin:0 0 10px;font:15px/1.5 ui-monospace,monospace">${esc(summary())}</pre>
  <button class="btn sec" id="cp"><i data-lucide="copy"></i>Copy</button> <span id="cpok" style="color:var(--good);font-weight:700"></span></div>
  <div class="chips"><a class="btn pri" href="https://mixkit.co" target="_blank" rel="noopener" style="text-decoration:none"><i data-lucide="library"></i>Open Mixkit</a><button class="btn" id="toStages"><i data-lucide="flag"></i>See the stages</button></div></div>
- <div style="text-align:center"><img src="assets/pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">Video Editing · Complete</p></div></div>`},
+ <div style="text-align:center"><img src="assets/pflx-emblem.png" alt="PFLX badge" style="width:min(260px,70%);height:auto;filter:drop-shadow(0 0 18px rgba(63,240,255,.6))"><p class="kick" style="display:block;margin-top:10px">Video + Sound · Complete</p></div></div>`},
  mount(el){finish('finish',true);el.querySelector('#sum').textContent=summary();el.querySelector('#cp').onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);el.querySelector('#cpok').textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(el.querySelector('#sum'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);el.querySelector('#cpok').textContent='Selected — press Ctrl+C'}};el.querySelector('#toStages').onclick=()=>go(P.findIndex(p=>p.id==='stages'))}}
 ];
+
+/* ---------- units ---------- */
+const UNITS=[{name:'Start'},{name:'Video Editing',ic:'film',bg:'studio-greenscreen',blurb:'Cut clips into a story.'},{name:'Sound Design',ic:'audio-lines',bg:'sound-desk',blurb:'Record, edit, mix and master sound.'},{name:'Pro Standards',ic:'clipboard-check',bg:'editor-desk',blurb:'The checklist for every video you make.'},{name:'Challenge',ic:'flag',bg:'studio-room',blurb:'Make it, pass the quiz, turn it in.'}];
+const ORDER=[['welcome',0],['goals',0],['questions',0],['u1',1],['what',1],['v1',1],['v2',1],['namecut',1],['words',1],['tools',1],['tutorials',1],['u2',2],['sdwhat',2],['sdwatch',2],['mood',2],['sdtools',2],['sdtut',2],['u3',3],['specs',3],['spot',3],['u4',4],['stages',4],['quiz',4],['submit',4],['finish',4]];
+const unitPage=n=>({id:'u'+n,auto:1,t:'Unit '+n+': '+UNITS[n].name,say:'Unit '+n+'. '+UNITS[n].name+'. '+UNITS[n].blurb,
+ html(){const U=UNITS[n],pages=P.filter(p=>p.u===n&&p.id!=='u'+n);return `<div style="text-align:center;padding:16px 0">
+ <div class="kick" style="justify-content:center;display:flex;font-size:18px">UNIT ${n} OF 4</div>
+ <div style="width:84px;height:84px;margin:6px auto 12px;border-radius:18px;display:grid;place-items:center;border:2px solid var(--frame);box-shadow:0 0 18px rgba(63,240,255,.45);color:var(--frame)"><i data-lucide="${U.ic}" style="width:42px;height:42px"></i></div>
+ <h1>${U.name}</h1><p class="lead" style="margin:14px auto 22px">${U.blurb}</p>
+ <div class="ulist">${pages.map((p,i)=>`<span><b>${i+1}</b>${esc(p.t.replace(/^Video \d: /,''))}${p.opt?' <small>(optional)</small>':''}</span>`).join('')}</div>
+ ${task('',true)}</div>`}});
+const SD_STEPS=[['record','mic','Record','Capture the sound.'],['edit','scissors','Edit','Cut and clean it.'],['mix','sliders-horizontal','Mix','Balance the levels.'],['master','sparkles','Master','Final polish to share.']];
+const sdTools=[['GarageBand','garageband.png','On computer (Mac)','https://www.apple.com/mac/garageband/'],['Logic Pro','logic.png','On desktop (Mac)','https://www.apple.com/logic-pro/'],['Adobe Audition','audition.png','Download + install','https://www.adobe.com/products/audition.html']];
+const SDQ=[['q1','Comes free on Apple computers','GarageBand'],['q2','Apple’s pro music and sound app','Logic Pro'],['q3','Made by Adobe. Download and install it.','Adobe Audition']];
+P.push(unitPage(1),unitPage(2),unitPage(3),unitPage(4),
+{id:'sdwhat',t:'What is sound design?',say:'Sound design is everything you do to get audio ready to share. Record, edit, mix, and master. Tap the four steps in order.',
+ html(){const p=D('sdorder')||[],all=p.length===4;const shuf=[SD_STEPS[2],SD_STEPS[0],SD_STEPS[3],SD_STEPS[1]];
+ return `<div class="kick"><i data-lucide="audio-lines"></i>The basics</div><h2>Sound design = audio ready to share</h2>
+ <p class="lead">Sound designers record, edit, mix and master sound.</p>${task('Puzzle: tap the 4 steps in order',done('sdwhat'))}
+ <div class="lane" aria-label="Sound steps">${[0,1,2,3].map(i=>{const c=SD_STEPS.find(x=>x[0]===p[i]);return c?`<div class="slot fill"><span><i data-lucide="${c[1]}"></i><br>${c[2]}${all?`<br><small style="font-weight:500">${c[3]}</small>`:''}</span></div>`:`<div class="slot">Step ${i+1}</div>`}).join('')}</div>
+ <div class="chips">${shuf.map(c=>`<button class="chip ${p.includes(c[0])?'right':''}" data-sd="${c[0]}" ${p.includes(c[0])?'disabled':''}><i data-lucide="${c[1]}"></i> ${c[2]}</button>`).join('')}</div>
+ <p style="margin:20px 0 8px;font-weight:700">Optional video</p>${vbtn('sdwho',0,'What does a sound designer do?','Everpost')}
+ <details class="more"><summary><i data-lucide="book-open"></i>Read more (optional)</summary><p>Sound design (audio or sound production) is a big umbrella word for many audio jobs. It covers everything about recording, editing, mixing and mastering sound so it is ready to share with the public.</p></details>`},
+ mount(el){el.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{const p=D('sdorder')||[];if(b.dataset.sd===SD_STEPS[p.length][0]){p.push(b.dataset.sd);D('sdorder',p);if(p.length===4)finish('sdwhat');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}});bindVbtn(el)}},
+{id:'sdwatch',t:'Watch and listen',say:'Watch and listen. Watch every part of the Sound Production video, and The Art of Sound Design. Headphones on.',
+ html(){const seen=D('sdseen')||[];const need=SDW_NEED.filter(k=>!seen.includes(k)).length;
+ return `<div class="kick"><i data-lucide="headphones"></i>Watch</div><h2>Watch and listen</h2><p class="lead">Headphones on. Watch every part.</p>${task(need?`Watch all parts (${need} left)`:'',!need||done('sdwatch'))}
+ <p style="margin:0 0 8px;font-weight:700">Sound Production · CrashCourse</p><div class="chips" style="margin-bottom:18px">${TUTS.sdcc.ch.map((c,i)=>vbtn('sdcc',i,c[0],'',seen.includes('sdcc'+i))).join('')}</div>
+ <p style="margin:0 0 8px;font-weight:700">The Art of Sound Design · DreamDuo Films</p><div class="chips" style="margin-bottom:18px">${vbtn('sdart',0,'Watch','',seen.includes('sdart0'))}</div>
+ <p style="margin:0 0 8px;font-weight:700;color:var(--mute)">Optional: How to sound design a video · Film Editing Pro</p><div class="chips">${vbtn('sdhow',0,'Watch (optional)','',seen.includes('sdhow0'))}</div>`},
+ mount(el){bindVbtn(el)}},
+{id:'sdtools',t:'Sound tools',say:'Your sound tools. GarageBand, Logic Pro, and Adobe Audition. Tap the right tool for each sentence.',
+ html(){const a=D('sdtools')||{};return `<div class="kick"><i data-lucide="wrench"></i>Tools</div><h2>Pick your sound tool</h2><p class="lead">Use one of these.</p>
+ <div class="grid" style="margin-bottom:20px">${sdTools.map(t=>`<a class="card" href="${t[3]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span style="display:flex;gap:12px;align-items:center"><img src="assets/${t[1]}" alt="" style="width:56px;height:56px;object-fit:contain;flex:none"><span><span class="big">${t[0]}</span><br><span style="color:var(--mute)">${t[2]}</span></span></span></a>`).join('')}</div>
+ ${task('Quick game: tap the right tool',done('sdtools'))}
+ ${SDQ.map(q=>`<div class="q"><p>${q[1]}</p><div class="chips">${sdTools.map(t=>`<button class="chip ${a[q[0]]&&t[0]===q[2]?'right':''}" data-q="${q[0]}" data-o="${t[0]}" data-a="${q[2]}">${t[0]}</button>`).join('')}</div></div>`).join('')}`},
+ mount(el){el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{if(b.dataset.o===b.dataset.a){const a=D('sdtools')||{};a[b.dataset.q]=1;D('sdtools',a);if(SDQ.every(q=>a[q[0]]))finish('sdtools');else render()}else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong')}})}},
+{id:'sdtut',opt:1,t:'Sound help videos',say:'Sound help videos. These are optional. Pick your tool and watch the tutorial if you need help.',
+ html(){const t=D('sdtut')||'';return `<div class="kick"><i data-lucide="life-buoy"></i>Optional</div><h2>Need help? Watch a tutorial</h2><p class="lead">You can skip this page. Come back any time.</p>${task('',true)}
+ <p class="big" style="margin:0 0 10px">1. Which tool did you pick?</p>
+ <div class="chips" style="margin-bottom:22px">${sdTools.map(o=>`<button class="chip ${t===o[0]?'right':''}" data-t="${o[0]}"><img src="assets/${o[1]}" alt="" style="width:24px;height:24px;vertical-align:-6px"> ${o[0]}</button>`).join('')}</div>
+ ${t?`<p class="big" style="margin:0 0 10px">2. Watch, pause, try it</p>${vbtn(t,0,'Watch the '+t+' tutorial','')}
+ <div class="steps"><div class="step"><span class="n">1</span><span>Watch a little.</span></div><div class="step"><span class="n">2</span><span>Pause.</span></div><div class="step"><span class="n">3</span><span>Try it yourself.</span></div></div>`:''}`},
+ mount(el){el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{D('sdtut',b.dataset.t);render()});bindVbtn(el)}});
+const SDW_NEED=['sdcc0','sdcc1','sdcc2','sdcc3','sdart0'];
+P.sort((a,b)=>ORDER.findIndex(o=>o[0]===a.id)-ORDER.findIndex(o=>o[0]===b.id));
+P.forEach(p=>p.u=(ORDER.find(o=>o[0]===p.id)||[0,0])[1]);
+/* video buttons that open the popup player (optional/required watch, no questions) */
+function vbtn(key,i,label,by,seen){return `<button class="chip ${seen?'right':''}" data-vb="${key}" data-vi="${i}"><i data-lucide="${seen?'circle-check':'play'}"></i> ${label}${by?` <small style="color:var(--mute)">· ${by}</small>`:''}</button>`}
+function bindVbtn(el){el.querySelectorAll('[data-vb]').forEach(b=>b.onclick=()=>openTut(b.dataset.vb,+b.dataset.vi,(k,ci)=>{const s=D('sdseen')||[];if(!s.includes(k+ci)){s.push(k+ci);D('sdseen',s)}if(SDW_NEED.every(x=>(D('sdseen')||[]).includes(x)))finish('sdwatch',true)}))}
 
 const SPECS=[['monitor','Landscape footage only','Hold the camera sideways, not tall.'],['music','Balanced audio + music','Music is quieter than voices.'],['badge-check','Brand (logo) placement','Put your logo on screen.'],['lightbulb','Good lighting','Faces are bright and easy to see.'],['mic','Clear audio','No wind or noise. Easy to hear.'],['list','End credits','Names at the end.'],['arrow-right-left','Smooth transitions and cuts','Clips change nicely, no jumps.'],['clapperboard','Title screen or intro','Show the name at the start.'],['type','Titles','Words on screen to explain.']];
 const SPOT=[['The video was filmed tall on a phone.',['Landscape footage only','End credits','Titles'],'Landscape footage only'],['The music is so loud you cannot hear the talking.',['Good lighting','Balanced audio + music','Brand placement'],'Balanced audio + music'],['It is too dark to see the faces.',['Titles','Clear audio','Good lighting'],'Good lighting'],['The video starts with no name. Nobody knows what it is.',['Title screen or intro','End credits','Landscape footage only'],'Title screen or intro']];
@@ -378,6 +434,13 @@ v2:{id:'Wv3Hmf2Dxlo',title:'9 Cuts Every Video Editor Should Know',by:'Shutterst
  {s:208,e:252,l:'8 · Montage',qs:[{q:'A montage is good for showing…',o:['Change over time, like training','One quick moment','Silence'],a:0,h:'Sports movies use it a lot.'}]},
  {s:252,e:308,l:'9 · Match cut',qs:[{q:'A match cut connects two scenes with…',o:['A matching action or shape','A black screen','A loud noise'],a:0,h:'The action "follows into the next frame".'}]}]}};
 const TUTS={
+sdcc:{id:'sgiZb8jJgF8',title:'Sound Production (CrashCourse)',ch:[['1 · The basics',54,220],['2 · Microphones',220,372],['3 · Syncing',372,450],['4 · Post-production',450,99999]]},
+sdart:{id:'yTAG5uSzwlM',title:'The Art of Sound Design',ch:[['The Art of Sound Design',0,99999]]},
+sdhow:{id:'Wcxw3BPSt3A',title:'How to Sound Design a Video',ch:[['How to sound design a video',0,99999]]},
+sdwho:{id:'1QVTBxixLfA',title:'What does a sound designer do?',ch:[['What does a sound designer do?',0,99999]]},
+GarageBand:{id:'nSWNfctv1R0',title:'GarageBand for beginners',ch:[['GarageBand tutorial',0,99999]]},
+'Logic Pro':{id:'xKWdaSf9y5U',title:'Logic Pro for beginners',ch:[['Logic Pro tutorial',0,99999]]},
+'Adobe Audition':{id:'en3qUvJG42s',title:'Adobe Audition for beginners',ch:[['Adobe Audition tutorial',0,99999]]},
 CapCut:{id:'j5_471mO14c',title:'CapCut for beginners',ch:[['Start a project',23,90],['Bring in clips',90,167],['Trim clips',167,271],['Add transitions',323,376],['Add music',576,650],['Auto captions',650,754],['Add text',754,810],['Export',810,842]],
  levels:[['Level 1 · Start',[0,1]],['Level 2 · Edit',[2,3]],['Level 3 · Finish',[4,5,6,7]]]},
 Canva:{id:'_-m-WHN4sq8',title:'Canva video editing',ch:[['Start a video project',37,86],['Upload clips',86,108],['Cut clips (split)',108,142],['Transitions + titles',142,182],['Background music',182,205],['Download (MP4)',205,222]],
@@ -443,10 +506,10 @@ function openQuiz(k){const V=VIDS[k];let seg=Math.min(passed(k).length,V.segs.le
   pvp.querySelector('.qp').scrollIntoView({block:'nearest',behavior:'smooth'})};
  openPlayer({vid:V.id,title:V.title,btn:1,ready:()=>{if(passed(k).length>=V.segs.length)seg=0;watch()}})}
 
-function openTut(t,ci){const T=TUTS[t];let c=ci;
+function openTut(t,ci,onEnd){const T=TUTS[t];let c=ci;
  const go=()=>{const C=T.ch[c];rail.innerHTML=T.ch.map((x,i)=>`<button data-c2="${i}" class="${i===c?'now':''}">${esc(x[0])}</button>`).join('');
   rail.querySelectorAll('[data-c2]').forEach(b=>b.onclick=()=>{c=+b.dataset.c2;go()});
-  PV.ended=()=>{pvp.innerHTML=`<p class="now-l">Done: <b>${esc(C[0])}</b>. Now pause and try it yourself!</p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Watch again</button>${c<T.ch.length-1?'<button class="btn pri" id="nx">Next step <i data-lucide="chevron-right"></i></button>':''}`)}`;
+  PV.ended=()=>{onEnd&&onEnd(t,c);pvp.innerHTML=`<p class="now-l">Done: <b>${esc(C[0])}</b>. Now pause and try it yourself!</p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Watch again</button>${c<T.ch.length-1?'<button class="btn pri" id="nx">Next step <i data-lucide="chevron-right"></i></button>':''}`)}`;
    document.getElementById('rw').onclick=go;const nx=document.getElementById('nx');nx&&(nx.onclick=()=>{c++;go()});bindSpd();icons()};
   pvp.innerHTML=`<p class="now-l">Step: <b>${esc(C[0])}</b></p>${ctlBar(`<button class="btn" id="rw"><i data-lucide="rotate-ccw"></i>Restart step</button>`)}`;
   document.getElementById('rw').onclick=go;bindSpd();icons();playRange(C[1],C[2])};
@@ -457,14 +520,14 @@ const STAGES=[{len:'30 seconds',ic:'clock-3',goal:'Make a 30-second video.',more
 
 /* ---------- final quiz ---------- */
 const QZ=[['Editing means…',['Putting clips in order to tell a story','Filming with a camera','Writing the script'],0],
-['Good editing is…',['Almost invisible','Very loud','Easy to notice'],0],
+['The 4 steps of sound design: record, edit, mix and…',['Master','Film','Paint'],0],
 ['A man walks left → right, then right → left in the next shot. What is wrong?',['Screen direction','Lighting','The music'],0],
 ['The ice in a glass melts, then is full again in the next shot. This is a…',['Continuity error','Match cut','Montage'],0],
 ['In a J-cut, you hear the next scene…',['Before you see it','After it ends','Never'],0],
 ['Which cut is best for two people talking?',['L-cut','Montage','Jump cut'],0],
 ['A boxer trains for weeks, shown in 1 minute. Which cut?',['Montage','Standard cut','Cutaway'],0],
 ['The music is so loud you cannot hear the talking. Fix it with…',['Balanced audio + music','A title screen','End credits'],0],
-['The video was filmed tall on a phone. Which rule did it break?',['Landscape footage only','Good lighting','Titles'],0],
+['GarageBand, Logic Pro and Adobe Audition are tools for…',['Sound','Photos','Slides'],0],
 ['Slow, low sounds and quiet ticking make a scene feel…',['Suspenseful','Happy','Funny'],0]];
 const QSEC=30,PASS=7;let qTimer=null;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -505,7 +568,7 @@ function mountSubmit(el){const nm=el.querySelector('#snm'),lk=el.querySelector('
   if(!SUBMIT_URL){D('submitted',rec);finish('submit');return}
   btn.disabled=true;msg.innerHTML='<span style="color:var(--frame)">Sending…</span>';
   try{let fd=null;if(file){fd=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
-   const log=D('quizLog')||[];const body={course:'Intro to Video Editing',name,link,reflection:refl,quizBest:log.length?Math.max(...log.map(x=>x.s)):'',attempts:log.length,summary:summary(),file:file?{name:file.name,type:file.type,data:fd}:null};
+   const log=D('quizLog')||[];const body={course:'Video Editing + Sound Design',name,link,reflection:refl,quizBest:log.length?Math.max(...log.map(x=>x.s)):'',attempts:log.length,summary:summary(),file:file?{name:file.name,type:file.type,data:fd}:null};
    const r=await fetch(SUBMIT_URL,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
    rec.fileUrl=j.fileUrl||'';D('submitted',rec);finish('submit')}
   catch(e){btn.disabled=false;bad('Could not send. Check your internet and try again. If it keeps failing, share a link in Google Classroom.')}}}
@@ -514,7 +577,7 @@ function mountSubmit(el){const nm=el.querySelector('#snm'),lk=el.querySelector('
 function summary(){const n=(D('name')||'').trim()||'(no name)';const pages=P.filter(p=>S.done[p.id]).length;
  const vs=['v1','v2'].map(k=>{const V=VIDS[k],q=V.segs.reduce((a,s)=>a+s.qs.length,0),m=(D('miss_'+k)||[]).length;return `${k==='v1'?'Video 1':'Video 2'}: ${passed(k).length}/${V.segs.length} stops, ${Math.max(0,q-m)}/${q} right on first try`});
  const raw=n.toLowerCase()+'|'+pages+'|'+vs.join('|')+'|pflx-ve';let h=5381;for(const c of raw)h=((h<<5)+h+c.charCodeAt(0))>>>0;
- return `Intro to Video Editing — COMPLETE\nName: ${n}\nPages: ${pages}/${P.length}\n${vs.join('\n')}\nFinal quiz: ${(()=>{const l=D('quizLog')||[];return l.length?Math.max(...l.map(x=>x.s))+'/10 best of '+l.length+(l.length===1?' try':' tries'):'not taken'})()}\nSubmitted: ${D('submitted')?'yes':'no'}\nStage 1 idea: ${(D('idea')||'—').trim()}\nCode: VE-${h.toString(36).toUpperCase().slice(0,6)}`}
+ return `Video Editing + Sound Design — COMPLETE\nName: ${n}\nPages: ${pages}/${P.length}\n${vs.join('\n')}\nFinal quiz: ${(()=>{const l=D('quizLog')||[];return l.length?Math.max(...l.map(x=>x.s))+'/10 best of '+l.length+(l.length===1?' try':' tries'):'not taken'})()}\nSubmitted: ${D('submitted')?'yes':'no'}\nStage 1 idea: ${(D('idea')||'—').trim()}\nCode: VE-${h.toString(36).toUpperCase().slice(0,6)}`}
 /* sound lab via Web Audio */
 let ac=null;
 function play(m){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
@@ -526,28 +589,29 @@ function play(m){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 
 /* core */
 const done=id=>!!S.done[id];
-const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&p.id!=='tutorials');return i<0?P.length-1:i};
+const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&!p.opt);return i<0?P.length-1:i};
 const reach=i=>i<=Math.max(firstOpen(),S.cur);
 function finish(id,quiet){if(!S.done[id]){S.done[id]=true;save()}if(!quiet)render(true);else bar()}
 function go(i){if(i<0||i>=P.length||!reach(i))return;clearInterval(qTimer);S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
 function bar(){
- if(P[S.cur].id==='tutorials'&&!S.done.tutorials){S.done.tutorials=true;save()}
+ {const cp=P[S.cur];if((cp.opt||cp.auto)&&!S.done[cp.id]){S.done[cp.id]=true;save()}}
+ const un=document.getElementById('uname');if(un){const u=P[S.cur].u;un.textContent=u?'Unit '+u+' · '+UNITS[u].name:'Video + Sound'}
  const n=P.filter(p=>S.done[p.id]).length,pc=Math.round(n/P.length*100);
  document.getElementById('pct').textContent=pc+'%';
  const tr=document.getElementById('track');
- tr.innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
+ tr.innerHTML=P.map((p,i)=>`<div class="seg ${S.done[p.id]?'done':''} ${i===S.cur?'cur':''} ${i&&p.u!==P[i-1].u?'ustart':''}" title="${esc(p.t)}"></div>`).join('')+`<div class="head" style="left:calc(${(S.cur+.5)/P.length*100}% - 1.5px)"></div>`;
  tr.setAttribute('title',pc+'% complete');
  const nx=document.getElementById('next'),last=S.cur===P.length-1;
  nx.disabled=!S.done[P[S.cur].id]||last;
  nx.innerHTML=S.done[P[S.cur].id]?'Next<i data-lucide="chevron-right"></i>':'<i data-lucide="lock"></i>Next';
  nx.style.visibility=last?'hidden':'visible';
  document.getElementById('back').style.visibility=S.cur?'visible':'hidden';
- document.getElementById('tocList').innerHTML=P.map((p,i)=>`<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st"><i data-lucide="${S.done[p.id]?'circle-check':reach(i)?'circle':'lock'}"></i></span>${i+1}. ${p.t}</button>`).join('');
+ document.getElementById('tocList').innerHTML=P.map((p,i)=>`${!i||p.u!==P[i-1].u?`<p class="toch">${p.u?'Unit '+p.u+' · ':''}${UNITS[p.u].name}</p>`:''}<button class="toc ${i===S.cur?'cur':''} ${S.done[p.id]?'d':''}" data-g="${i}" ${reach(i)?'':'disabled'}><span class="st"><i data-lucide="${S.done[p.id]?'circle-check':reach(i)?'circle':'lock'}"></i></span>${i+1}. ${p.t}</button>`).join('');
  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{closeD();go(+b.dataset.g)});
  icons();
 }
-const BG={v1:'studio-room',v2:'studio-room',namecut:'studio-room',tools:'editor-desk',tutorials:'editor-desk',stages:'editor-desk',mood:'studio-room',finish:'studio-room'};
-function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url(assets/'+(BG[p.id]||'studio-greenscreen')+'.jpg)');el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
+const BG={v1:'studio-room',v2:'studio-room',namecut:'studio-room',tools:'editor-desk',tutorials:'editor-desk',stages:'editor-desk',mood:'sound-desk',finish:'studio-room'};
+function render(pulse){const p=P[S.cur],el=document.getElementById('stage');document.body.style.setProperty('--pagebg','url(assets/'+(BG[p.id]||(UNITS[p.u]&&UNITS[p.u].bg)||'studio-greenscreen')+'.jpg)');el.innerHTML=p.html();p.mount&&p.mount(el);bar();if(pulse){const t=document.getElementById('task');t&&t.classList.add('pop')}}
 
 /* read aloud */
 function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
