@@ -217,12 +217,12 @@ const P=[
  <h1 style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap">Video Editing <img src="assets/laptop.png" alt="" style="width:clamp(56px,9vw,96px);height:auto"></h1>
  <p class="lead" style="margin:18px auto 22px">Learn to cut clips into a story. One small step per page.</p>
  <div style="max-width:420px;margin:0 auto;text-align:left"><label class="l" for="nm">Your name (optional)</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
- <div class="warn"><i data-lucide="triangle-alert"></i><div><b>Heads up! Final quiz at the end.</b><br>10 questions · 30 seconds each · you need <b>7 / 10 (70%)</b>.<br>Under 70%? You review the whole module again. <b>So pay attention!</b></div></div>
  <p style="margin-top:22px"><button class="btn pri" id="go" style="min-width:200px"><i data-lucide="play"></i>Start</button></p></div>`},
  mount(el){const n=el.querySelector('#nm');n.value=D('name')||'';n.oninput=()=>D('name',n.value);el.querySelector('#go').onclick=()=>{finish('welcome');go(1)}}},
 
-{id:'goals',t:'Your goals',say:'Your three goals. Tap each card to open it.',
+{id:'goals',t:'Your goals',say:'Your three goals. Tap each card to open it. Heads up: there is a final quiz at the end. Ten questions, thirty seconds each. You need seven right, or you review the module again.',
  html(){const g=D('goals')||[];return `<div class="kick"><i data-lucide="target"></i>Mission goals</div><h2>What will you learn?</h2><p class="lead">Tap each card.</p>${task('Open all 3 cards',done('goals'))}
+<div class="warn" style="max-width:none;margin:0 0 20px"><i data-lucide="triangle-alert"></i><div><b>Heads up! Final quiz at the end.</b><br>10 questions · 30 seconds each · you need <b>7 / 10 (70%)</b>.<br>Under 70%? You review the whole module again. <b>So pay attention!</b></div></div>
  <div class="grid">${tapCard('a','scissors','Edit video','Learn how editors cut and join clips.',g.includes('a'))}${tapCard('b','palette','Find your style','Try ideas. Make it look and sound like you.',g.includes('b'))}${tapCard('c','compass','Find your strengths','See what you like and what you are good at.',g.includes('c'))}</div>`},
  mount(el){reveal('goals',['a','b','c'],el)}},
 
@@ -326,16 +326,14 @@ const P=[
   ${log.length?`<p style="color:var(--mute);margin:0 0 14px">Tries: ${log.length} · Best: ${best}/10</p>`:''}
   <button class="btn pri" id="qgo" style="min-width:200px"><i data-lucide="play"></i>${passed?'Try again (optional)':'Start quiz'}</button></div></div>`},
  mount(el){el.querySelector('#qgo').onclick=()=>runQuiz(el.querySelector('#qz'))}},
-{id:'submit',t:'Submit your work',say:'Submit your work. Share a link, or drop in a file. Then write what you made and what you would do better next time.',
- html(){const sub=D('submitted');return `<div class="kick"><i data-lucide="upload"></i>Evidence</div><h2>Submit your work</h2>${task('Send your link or file + reflection',done('submit'))}
+{id:'submit',t:'Submit your work',say:'Submit your work. Paste a link to your work and turn on sharing. Then write what you made and what you would do better next time.',
+ html(){const sub=D('submitted');return `<div class="kick"><i data-lucide="upload"></i>Evidence</div><h2>Submit your work</h2>${task('Send your link + reflection',done('submit'))}
  ${sub?`<div class="card" style="border-color:var(--good);margin-bottom:16px"><b style="color:var(--good)">Sent ${esc(new Date(sub.at).toLocaleString())}</b><br>${sub.link?'Link: '+esc(sub.link)+'<br>':''}${sub.file?'File: '+esc(sub.file):''}<br><span style="color:var(--mute)">You can send again if you need to.</span></div>`:''}
  <label class="l" for="snm">Your name</label><input type="text" id="snm" maxlength="60" autocomplete="name">
  <p class="big" style="margin:22px 0 8px">1. Share a link <span style="color:var(--mute);font-weight:400;font-size:15px">(Google Drive, Canva, YouTube)</span></p>
  <input type="text" id="slink" placeholder="https://" inputmode="url" autocomplete="off">
  <button class="check" id="sshare" style="margin-top:8px"><span class="box"></span>Sharing is on: “Anyone with the link can view”</button>
- <p class="big" style="margin:22px 0 8px">2. Or drop in a file</p>
- <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file to upload"><i data-lucide="file-up"></i><span id="dropt">Drag a file here, or tap to choose<br><small>Max 20 MB. Big video? Use a link instead.</small></span><input type="file" id="sfile" hidden></div>
- <p class="big" style="margin:22px 0 8px">3. Reflect</p>
+ <p class="big" style="margin:22px 0 8px">2. Reflect</p>
  <label class="l" for="sref" style="margin-top:0">What did you make? What would you do better next time?</label>
  <textarea id="sref" rows="4" maxlength="1500"></textarea>
  <p style="margin:18px 0 0"><button class="btn pri" id="ssend"><i data-lucide="send"></i>Submit</button> <span id="smsg" style="font-weight:600"></span></p>`},
@@ -494,18 +492,13 @@ function reviewModule(){const keep={name:D('name'),idea:D('idea'),quizLog:D('qui
 /* ---------- submission (Google Drive via Apps Script web app) ---------- */
 const SUBMIT_URL='';/* paste the Apps Script web-app URL here */
 const MAXMB=20;
-function mountSubmit(el){const nm=el.querySelector('#snm'),lk=el.querySelector('#slink'),sh=el.querySelector('#sshare'),fi=el.querySelector('#sfile'),dr=el.querySelector('#drop'),rf=el.querySelector('#sref'),msg=el.querySelector('#smsg'),btn=el.querySelector('#ssend');
+function mountSubmit(el){const nm=el.querySelector('#snm'),lk=el.querySelector('#slink'),sh=el.querySelector('#sshare'),rf=el.querySelector('#sref'),msg=el.querySelector('#smsg'),btn=el.querySelector('#ssend');
  nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);lk.value=D('slink')||'';lk.oninput=()=>D('slink',lk.value);
- let shared=!!D('sshare'),file=null;const drawSh=()=>{sh.classList.toggle('on',shared);sh.querySelector('.box').innerHTML=shared?'<i data-lucide="check"></i>':'';icons()};drawSh();
+ let shared=!!D('sshare');const file=null;const drawSh=()=>{sh.classList.toggle('on',shared);sh.querySelector('.box').innerHTML=shared?'<i data-lucide="check"></i>':'';icons()};drawSh();
  sh.onclick=()=>{shared=!shared;D('sshare',shared);drawSh()};
- const pick=f=>{if(!f)return;if(f.size>MAXMB*1048576){msg.innerHTML=`<span style="color:#ff9a9a">That file is ${(f.size/1048576).toFixed(1)} MB. Max is ${MAXMB} MB — share a link instead.</span>`;return}
-  if(!SUBMIT_URL){msg.innerHTML='<span style="color:var(--yel)">File upload is not switched on yet. Share a link instead.</span>';return}
-  file=f;el.querySelector('#dropt').innerHTML=`<b>${esc(f.name)}</b><br><small>${(f.size/1048576).toFixed(1)} MB · tap to change</small>`;msg.textContent=''};
- dr.onclick=()=>fi.click();dr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};fi.onchange=()=>pick(fi.files[0]);
- dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');pick(e.dataTransfer.files[0])};
  btn.onclick=async()=>{const name=nm.value.trim(),link=lk.value.trim(),refl=rf.value.trim();
   const bad=t=>{msg.innerHTML=`<span style="color:#ff9a9a">${t}</span>`};
-  if(!name)return bad('Add your name.');if(!link&&!file)return bad('Add a link or a file.');
+  if(!name)return bad('Add your name.');if(!link)return bad('Paste the link to your work.');
   if(link&&!/^https?:\/\/\S+\.\S+/.test(link))return bad('Check your link. It should start with https://');
   if(link&&!shared)return bad('Turn on sharing, then tick the box.');if(refl.length<15)return bad('Write a little more in your reflection.');
   const rec={at:Date.now(),link,file:file?file.name:''};
