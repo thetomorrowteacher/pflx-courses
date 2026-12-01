@@ -143,6 +143,16 @@ details.more summary{min-height:48px;display:flex;align-items:center;gap:8px;fon
 .tbig{font-family:"Exo 2",sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:1px;color:#fff;margin:0 0 4px;text-shadow:0 2px 8px #000}
 .hl{background:#e0261f;color:#fff;padding:0 6px;border-radius:3px}
 .logo-tile{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#fff;padding:6px;flex:none}
+.warn{display:flex;gap:12px;align-items:flex-start;text-align:left;max-width:520px;margin:20px auto 0;padding:14px 16px;border-radius:8px;border:2px solid var(--yel);background:rgba(255,225,77,.1);color:#fff5c2}
+.warn svg{color:var(--yel);flex:none;margin-top:2px}
+.rules{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.rules span{min-width:96px;padding:12px;border-radius:8px;border:1.5px solid var(--frame);background:rgba(35,229,255,.08)}.rules b{font-family:Audiowide,sans-serif;font-size:26px;color:var(--frame)}
+.tbar{height:12px;border-radius:99px;background:var(--soft2);overflow:hidden;margin:6px 0 14px}.tbar i{display:block;height:100%;background:var(--frame);transition:width .1s linear}
+.tbar.low i{background:#ff5a5a}.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:700}.qsec{font-family:Audiowide,sans-serif;font-size:22px;color:var(--frame)}.qsec.low{color:#ff7a7a}
+.qopts{display:grid;gap:10px}.qopts .chip{width:100%;text-align:left;min-height:56px}.qopts .chip.bad{border-color:#ff6b6b;background:rgba(255,80,80,.15);color:#ffb4b4}
+.drop{display:flex;gap:12px;align-items:center;justify-content:center;text-align:center;min-height:120px;padding:18px;border:2px dashed var(--frame);border-radius:8px;background:rgba(35,229,255,.06);cursor:pointer}
+.drop.over{background:rgba(35,229,255,.18)}.drop small{color:var(--mute)}
+textarea{width:100%;font:inherit;font-size:17px;border-radius:10px;border:2px solid var(--line);background:rgba(5,12,28,.8);color:var(--ink);padding:12px 14px}
+input[type=text]{background:rgba(5,12,28,.8)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -207,6 +217,7 @@ const P=[
  <h1 style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap">Video Editing <img src="assets/laptop.png" alt="" style="width:clamp(56px,9vw,96px);height:auto"></h1>
  <p class="lead" style="margin:18px auto 22px">Learn to cut clips into a story. One small step per page.</p>
  <div style="max-width:420px;margin:0 auto;text-align:left"><label class="l" for="nm">Your name (optional)</label><input type="text" id="nm" maxlength="40" autocomplete="off"></div>
+ <div class="warn"><i data-lucide="triangle-alert"></i><div><b>Heads up! Final quiz at the end.</b><br>10 questions · 30 seconds each · you need <b>7 / 10 (70%)</b>.<br>Under 70%? You review the whole module again. <b>So pay attention!</b></div></div>
  <p style="margin-top:22px"><button class="btn pri" id="go" style="min-width:200px"><i data-lucide="play"></i>Start</button></p></div>`},
  mount(el){const n=el.querySelector('#nm');n.value=D('name')||'';n.oninput=()=>D('name',n.value);el.querySelector('#go').onclick=()=>{finish('welcome');go(1)}}},
 
@@ -306,6 +317,29 @@ const P=[
  <label class="l" for="idea">My first idea for Stage 1 (optional)</label><input type="text" id="idea" maxlength="160" autocomplete="off">`},
  mount(el){reveal('stages',['g0','g1','g2'],el);const i=el.querySelector('#idea');i.value=D('idea')||'';i.oninput=()=>D('idea',i.value)}},
 
+{id:'quiz',t:'Final quiz',say:'Final quiz. Ten questions. Thirty seconds for each one. You need seven right to pass. If you get less than seven, you will review the module again.',
+ html(){const log=D('quizLog')||[],best=log.length?Math.max(...log.map(x=>x.s)):null,passed=done('quiz');
+ return `<div class="kick"><i data-lucide="timer"></i>Final quiz</div><h2>Show what you know</h2>${task('Score 7 or more out of 10',passed)}
+ <div id="qz"><div class="card" style="text-align:center;padding:28px">
+  <div class="rules"><span><b>10</b><br>questions</span><span><b>30s</b><br>each</span><span><b>7/10</b><br>to pass</span></div>
+  <p style="margin:16px 0">Under 70% = review the module again.</p>
+  ${log.length?`<p style="color:var(--mute);margin:0 0 14px">Tries: ${log.length} · Best: ${best}/10</p>`:''}
+  <button class="btn pri" id="qgo" style="min-width:200px"><i data-lucide="play"></i>${passed?'Try again (optional)':'Start quiz'}</button></div></div>`},
+ mount(el){el.querySelector('#qgo').onclick=()=>runQuiz(el.querySelector('#qz'))}},
+{id:'submit',t:'Submit your work',say:'Submit your work. Share a link, or drop in a file. Then write what you made and what you would do better next time.',
+ html(){const sub=D('submitted');return `<div class="kick"><i data-lucide="upload"></i>Evidence</div><h2>Submit your work</h2>${task('Send your link or file + reflection',done('submit'))}
+ ${sub?`<div class="card" style="border-color:var(--good);margin-bottom:16px"><b style="color:var(--good)">Sent ${esc(new Date(sub.at).toLocaleString())}</b><br>${sub.link?'Link: '+esc(sub.link)+'<br>':''}${sub.file?'File: '+esc(sub.file):''}<br><span style="color:var(--mute)">You can send again if you need to.</span></div>`:''}
+ <label class="l" for="snm">Your name</label><input type="text" id="snm" maxlength="60" autocomplete="name">
+ <p class="big" style="margin:22px 0 8px">1. Share a link <span style="color:var(--mute);font-weight:400;font-size:15px">(Google Drive, Canva, YouTube)</span></p>
+ <input type="text" id="slink" placeholder="https://" inputmode="url" autocomplete="off">
+ <button class="check" id="sshare" style="margin-top:8px"><span class="box"></span>Sharing is on: “Anyone with the link can view”</button>
+ <p class="big" style="margin:22px 0 8px">2. Or drop in a file</p>
+ <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a file to upload"><i data-lucide="file-up"></i><span id="dropt">Drag a file here, or tap to choose<br><small>Max 20 MB. Big video? Use a link instead.</small></span><input type="file" id="sfile" hidden></div>
+ <p class="big" style="margin:22px 0 8px">3. Reflect</p>
+ <label class="l" for="sref" style="margin-top:0">What did you make? What would you do better next time?</label>
+ <textarea id="sref" rows="4" maxlength="1500"></textarea>
+ <p style="margin:18px 0 0"><button class="btn pri" id="ssend"><i data-lucide="send"></i>Submit</button> <span id="smsg" style="font-weight:600"></span></p>`},
+ mount(el){mountSubmit(el)}},
 {id:'finish',t:'Finish',say:'You finished the course. Great work. Now start Stage one.',
  html(){const n=D('name');return `<div class="hero pop"><div><div class="kick"><i data-lucide="award"></i>100% complete</div><h1>${n?esc(n)+', you':'You'} did it!</h1>
  <p class="lead">You are ready to edit. Start Stage 1: a 30-second video in Canva or CapCut.</p>
@@ -427,11 +461,71 @@ const STAGES=[{len:'30 seconds',ic:'clock-3',goal:'Make a 30-second video.',more
 {len:'60 seconds',ic:'eye-off',goal:'Make a 60-second suspense video.',more:'Mix your own clips with stock clips. Use sound to make it feel tense.'},
 {len:'90 seconds',ic:'drama',goal:'Make a 90-second story with 3 moods.',more:'Suspense, then excitement, then sadness. Use transitions and sounds to change the mood.'}];
 
+/* ---------- final quiz ---------- */
+const QZ=[['Editing means…',['Putting clips in order to tell a story','Filming with a camera','Writing the script'],0],
+['Good editing is…',['Almost invisible','Very loud','Easy to notice'],0],
+['A man walks left → right, then right → left in the next shot. What is wrong?',['Screen direction','Lighting','The music'],0],
+['The ice in a glass melts, then is full again in the next shot. This is a…',['Continuity error','Match cut','Montage'],0],
+['In a J-cut, you hear the next scene…',['Before you see it','After it ends','Never'],0],
+['Which cut is best for two people talking?',['L-cut','Montage','Jump cut'],0],
+['A boxer trains for weeks, shown in 1 minute. Which cut?',['Montage','Standard cut','Cutaway'],0],
+['The music is so loud you cannot hear the talking. Fix it with…',['Balanced audio + music','A title screen','End credits'],0],
+['The video was filmed tall on a phone. Which rule did it break?',['Landscape footage only','Good lighting','Titles'],0],
+['Slow, low sounds and quiet ticking make a scene feel…',['Suspenseful','Happy','Funny'],0]];
+const QSEC=30,PASS=7;let qTimer=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function runQuiz(box){let qi=0,score=0;const order=shuffle(QZ.map((_,i)=>i));
+ const next=()=>{clearInterval(qTimer);if(qi>=QZ.length)return end();const Q=QZ[order[qi]],opts=shuffle(Q[1].map((t,i)=>({t,ok:i===Q[2]})));let left=QSEC,locked=false;
+  box.innerHTML=`<div class="card pop"><div class="qtop"><span>Question ${qi+1} of ${QZ.length}</span><span class="qsec" id="qs">${QSEC}</span></div><div class="tbar" id="tb"><i style="width:100%"></i></div>
+  <p class="big" style="margin:4px 0 16px">${Q[0]}</p><div class="qopts">${opts.map((o,i)=>`<button class="chip" data-q="${i}">${o.t}</button>`).join('')}</div><div id="qf" style="margin-top:12px;font-weight:700;min-height:26px"></div></div>`;
+  const done_=(pick)=>{if(locked)return;locked=true;clearInterval(qTimer);const bs=box.querySelectorAll('[data-q]');
+   bs.forEach((b,i)=>{b.disabled=true;if(opts[i].ok)b.classList.add('right');else if(i===pick)b.classList.add('bad')});
+   const ok=pick!=null&&opts[pick].ok;if(ok)score++;
+   box.querySelector('#qf').innerHTML=pick==null?'<span style="color:#ff9a9a">Time’s up!</span>':ok?'<span style="color:var(--good)">Correct!</span>':'<span style="color:#ff9a9a">Not quite.</span>';
+   qi++;setTimeout(next,1400)};
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>done_(+b.dataset.q));
+  const t0=Date.now();qTimer=setInterval(()=>{left=Math.max(0,QSEC-(Date.now()-t0)/1000);const s=box.querySelector('#qs'),tb=box.querySelector('#tb');if(!s){clearInterval(qTimer);return}
+   s.textContent=Math.ceil(left);tb.firstChild.style.width=(left/QSEC*100)+'%';const low=left<=10;s.classList.toggle('low',low);tb.classList.toggle('low',low);if(left<=0)done_(null)},100);
+  box.scrollIntoView({block:'nearest'})};
+ const end=()=>{const log=D('quizLog')||[];log.push({s:score,at:Date.now()});D('quizLog',log);const ok=score>=PASS,pct=score*10;
+  box.innerHTML=`<div class="card pop" style="text-align:center;padding:28px;border-color:${ok?'var(--good)':'#ff6b6b'}"><p class="qsec" style="font-size:44px;margin:0;color:${ok?'var(--good)':'#ff7a7a'}">${score}/10</p><p class="big" style="margin:6px 0">${pct}% · ${ok?'You passed!':'Not yet — you need 7'}</p>
+  <p style="margin:0 0 18px">${ok?'Great work. Tap Next to submit your work.':'Review the module, then take the quiz again.'}</p>
+  ${ok?'':'<button class="btn pri" id="rev"><i data-lucide="rotate-ccw"></i>Review the module</button>'}</div>`;icons();
+  if(ok)finish('quiz',true);else box.querySelector('#rev').onclick=reviewModule};
+ next()}
+function reviewModule(){const keep={name:D('name'),idea:D('idea'),quizLog:D('quizLog'),tut:D('tut')};S.d={};Object.keys(keep).forEach(k=>keep[k]!==undefined&&(S.d[k]=keep[k]));S.done={welcome:true};S.cur=1;save();render();window.scrollTo(0,0)}
+
+/* ---------- submission (Google Drive via Apps Script web app) ---------- */
+const SUBMIT_URL='';/* paste the Apps Script web-app URL here */
+const MAXMB=20;
+function mountSubmit(el){const nm=el.querySelector('#snm'),lk=el.querySelector('#slink'),sh=el.querySelector('#sshare'),fi=el.querySelector('#sfile'),dr=el.querySelector('#drop'),rf=el.querySelector('#sref'),msg=el.querySelector('#smsg'),btn=el.querySelector('#ssend');
+ nm.value=D('name')||'';nm.oninput=()=>D('name',nm.value);rf.value=D('refl')||'';rf.oninput=()=>D('refl',rf.value);lk.value=D('slink')||'';lk.oninput=()=>D('slink',lk.value);
+ let shared=!!D('sshare'),file=null;const drawSh=()=>{sh.classList.toggle('on',shared);sh.querySelector('.box').innerHTML=shared?'<i data-lucide="check"></i>':'';icons()};drawSh();
+ sh.onclick=()=>{shared=!shared;D('sshare',shared);drawSh()};
+ const pick=f=>{if(!f)return;if(f.size>MAXMB*1048576){msg.innerHTML=`<span style="color:#ff9a9a">That file is ${(f.size/1048576).toFixed(1)} MB. Max is ${MAXMB} MB — share a link instead.</span>`;return}
+  if(!SUBMIT_URL){msg.innerHTML='<span style="color:var(--yel)">File upload is not switched on yet. Share a link instead.</span>';return}
+  file=f;el.querySelector('#dropt').innerHTML=`<b>${esc(f.name)}</b><br><small>${(f.size/1048576).toFixed(1)} MB · tap to change</small>`;msg.textContent=''};
+ dr.onclick=()=>fi.click();dr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};fi.onchange=()=>pick(fi.files[0]);
+ dr.ondragover=e=>{e.preventDefault();dr.classList.add('over')};dr.ondragleave=()=>dr.classList.remove('over');dr.ondrop=e=>{e.preventDefault();dr.classList.remove('over');pick(e.dataTransfer.files[0])};
+ btn.onclick=async()=>{const name=nm.value.trim(),link=lk.value.trim(),refl=rf.value.trim();
+  const bad=t=>{msg.innerHTML=`<span style="color:#ff9a9a">${t}</span>`};
+  if(!name)return bad('Add your name.');if(!link&&!file)return bad('Add a link or a file.');
+  if(link&&!/^https?:\/\/\S+\.\S+/.test(link))return bad('Check your link. It should start with https://');
+  if(link&&!shared)return bad('Turn on sharing, then tick the box.');if(refl.length<15)return bad('Write a little more in your reflection.');
+  const rec={at:Date.now(),link,file:file?file.name:''};
+  if(!SUBMIT_URL){D('submitted',rec);finish('submit');return}
+  btn.disabled=true;msg.innerHTML='<span style="color:var(--frame)">Sending…</span>';
+  try{let fd=null;if(file){fd=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(file)})}
+   const log=D('quizLog')||[];const body={course:'Intro to Video Editing',name,link,reflection:refl,quizBest:log.length?Math.max(...log.map(x=>x.s)):'',attempts:log.length,summary:summary(),file:file?{name:file.name,type:file.type,data:fd}:null};
+   const r=await fetch(SUBMIT_URL,{method:'POST',body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+   rec.fileUrl=j.fileUrl||'';D('submitted',rec);finish('submit')}
+  catch(e){btn.disabled=false;bad('Could not send. Check your internet and try again. If it keeps failing, share a link in Google Classroom.')}}}
+
 /* completion summary for Google Classroom */
 function summary(){const n=(D('name')||'').trim()||'(no name)';const pages=P.filter(p=>S.done[p.id]).length;
  const vs=['v1','v2'].map(k=>{const V=VIDS[k],q=V.segs.reduce((a,s)=>a+s.qs.length,0),m=(D('miss_'+k)||[]).length;return `${k==='v1'?'Video 1':'Video 2'}: ${passed(k).length}/${V.segs.length} stops, ${Math.max(0,q-m)}/${q} right on first try`});
  const raw=n.toLowerCase()+'|'+pages+'|'+vs.join('|')+'|pflx-ve';let h=5381;for(const c of raw)h=((h<<5)+h+c.charCodeAt(0))>>>0;
- return `Intro to Video Editing — COMPLETE\nName: ${n}\nPages: ${pages}/${P.length}\n${vs.join('\n')}\nStage 1 idea: ${(D('idea')||'—').trim()}\nCode: VE-${h.toString(36).toUpperCase().slice(0,6)}`}
+ return `Intro to Video Editing — COMPLETE\nName: ${n}\nPages: ${pages}/${P.length}\n${vs.join('\n')}\nFinal quiz: ${(()=>{const l=D('quizLog')||[];return l.length?Math.max(...l.map(x=>x.s))+'/10 best of '+l.length+(l.length===1?' try':' tries'):'not taken'})()}\nSubmitted: ${D('submitted')?'yes':'no'}\nStage 1 idea: ${(D('idea')||'—').trim()}\nCode: VE-${h.toString(36).toUpperCase().slice(0,6)}`}
 /* sound lab via Web Audio */
 let ac=null;
 function play(m){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
@@ -446,7 +540,7 @@ const done=id=>!!S.done[id];
 const firstOpen=()=>{const i=P.findIndex(p=>!S.done[p.id]&&p.id!=='tutorials');return i<0?P.length-1:i};
 const reach=i=>i<=Math.max(firstOpen(),S.cur);
 function finish(id,quiet){if(!S.done[id]){S.done[id]=true;save()}if(!quiet)render(true);else bar()}
-function go(i){if(i<0||i>=P.length||!reach(i))return;S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
+function go(i){if(i<0||i>=P.length||!reach(i))return;clearInterval(qTimer);S.cur=i;save();stopSay();render();window.scrollTo(0,0);document.getElementById('stage').focus({preventScroll:true})}
 function bar(){
  if(P[S.cur].id==='tutorials'&&!S.done.tutorials){S.done.tutorials=true;save()}
  const n=P.filter(p=>S.done[p.id]).length,pc=Math.round(n/P.length*100);
